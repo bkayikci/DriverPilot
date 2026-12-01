@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?><LookupValueSearch><LookupValues><LookupValue ParentID="65">
+<Name>Quadro RTX 5000</Name>
+<Value>924</Value>
+</LookupValue><LookupValue ParentID="107">
+<Name>GeForce RTX 2060</Name>
+<Value>887</Value>
+</LookupValue><LookupValue ParentID="109">
+<Name>Quadro RTX 5000</Name>
+<Value>882</Value>
+</LookupValue><LookupValue ParentID="111">
+<Name>GeForce RTX 2060</Name>
+<Value>888</Value>
+</LookupValue><LookupValue ParentID="116">
+<Name>Quadro RTX 5000</Name>
+<Value>914</Value>
+</LookupValue><LookupValue ParentID="120">
+<Name>GeForce RTX 3060 Ti</Name>
+<Value>934</Value>
+</LookupValue><LookupValue ParentID="120">
+<Name>GeForce RTX 3060</Name>
+<Value>942</Value>
+</LookupValue><LookupValue ParentID="123">
+<Name>GeForce RTX 3060 Laptop GPU</Name>
+<Value>940</Value>
+</LookupValue><LookupValue ParentID="127">
+<Name>NVIDIA GeForce RTX 4060</Name>
+<Value>1023</Value>
+</LookupValue><LookupValue ParentID="129">
+<Name>GeForce RTX 4060 Laptop GPU</Name>
+<Value>1007</Value>
+</LookupValue><LookupValue ParentID="131">
+<Name>NVIDIA GeForce RTX 5090</Name>
+<Value>1066</Value>
+</LookupValue></LookupValues></LookupValueSearch>

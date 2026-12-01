@@ -1,0 +1,70 @@
+<UserControl x:Class="DriverPilot.App.Views.PerformanceView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml">
+    <ScrollViewer VerticalScrollBarVisibility="Auto" Padding="28,20,16,20">
+        <StackPanel Margin="0,0,12,0">
+            <DockPanel>
+                <ui:Button DockPanel.Dock="Right" Content="Yenile" Icon="{ui:SymbolIcon ArrowClockwise24}" Command="{Binding RefreshCommand}" VerticalAlignment="Top" />
+                <StackPanel>
+                    <TextBlock Style="{StaticResource PageTitle}" Text="Performans" />
+                    <TextBlock Style="{StaticResource PageSubtitle}" Text="Her ayar geri alınabilir. Orijinal değerler kaydedilir ve anahtar kapatıldığında geri yüklenir." />
+                </StackPanel>
+            </DockPanel>
+
+            <ui:InfoBar Title="" Message="{Binding StatusMessage}" Severity="Informational" IsOpen="True" IsClosable="False" Margin="0,0,0,8"
+                        Visibility="{Binding StatusMessage, Converter={StaticResource NullToVis}}" />
+
+            <TextBlock Style="{StaticResource SectionTitle}" Text="İyileştirmeler" Margin="0,4,0,8" />
+            <ItemsControl ItemsSource="{Binding Tweaks}">
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <ui:Card Margin="0,0,0,6" Padding="16,12">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <StackPanel>
+                                    <StackPanel Orientation="Horizontal">
+                                        <TextBlock Text="{Binding Name}" FontWeight="SemiBold" Foreground="{DynamicResource TextFillColorPrimaryBrush}" Margin="0,0,8,0" />
+                                        <Border Style="{StaticResource Pill}">
+                                            <TextBlock Text="{Binding Category}" FontSize="11" Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
+                                        </Border>
+                                        <TextBlock Text="{Binding AdminText}" FontSize="11" Foreground="{DynamicResource SystemFillColorCautionBrush}" VerticalAlignment="Center" />
+                                    </StackPanel>
+                                    <TextBlock Style="{StaticResource Muted}" Text="{Binding Description}" Margin="0,3,0,0" />
+                                </StackPanel>
+                                <ui:ToggleSwitch Grid.Column="1" IsChecked="{Binding IsApplied}" IsEnabled="{Binding CanChange}" VerticalAlignment="Center" Margin="16,0,0,0" />
+                            </Grid>
+                        </ui:Card>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+
+            <TextBlock Style="{StaticResource SectionTitle}" Text="Windows ile başlayan programlar" />
+            <TextBlock Style="{StaticResource Muted}" Text="{Binding StartupSummary}" Margin="0,0,0,8" />
+            <ItemsControl ItemsSource="{Binding StartupItems}">
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <ui:Card Margin="0,0,0,4" Padding="16,8">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <StackPanel>
+                                    <TextBlock Text="{Binding Name}" FontWeight="SemiBold" Foreground="{DynamicResource TextFillColorPrimaryBrush}" />
+                                    <TextBlock Style="{StaticResource Muted}" TextTrimming="CharacterEllipsis" TextWrapping="NoWrap">
+                                        <Run Text="{Binding Location, Mode=OneWay}" /><Run Text=" · " /><Run Text="{Binding Command, Mode=OneWay}" />
+                                    </TextBlock>
+                                </StackPanel>
+                                <ui:ToggleSwitch Grid.Column="1" IsChecked="{Binding IsEnabled}" IsEnabled="{Binding CanChange}" VerticalAlignment="Center" Margin="16,0,0,0" />
+                            </Grid>
+                        </ui:Card>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

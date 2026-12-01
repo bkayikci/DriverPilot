@@ -1,0 +1,104 @@
+<ui:FluentWindow x:Class="DriverPilot.App.Views.BiosWizardWindow"
+                 xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                 xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                 xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
+                 Title="BIOS yardımcısı"
+                 Width="760" Height="720" MinWidth="620" MinHeight="520"
+                 WindowStartupLocation="CenterOwner"
+                 ExtendsContentIntoTitleBar="True"
+                 WindowBackdropType="Mica"
+                 WindowCornerPreference="Round"
+                 ShowInTaskbar="False">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+        <ui:TitleBar Grid.Row="0" Title="BIOS yardımcısı" ShowMinimize="False" ShowMaximize="False" />
+
+        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" Padding="24,8,16,20">
+            <StackPanel Margin="0,0,8,0">
+                <TextBlock Style="{StaticResource PageTitle}" Text="Anakart BIOS'unu güncelle" />
+                <TextBlock Style="{StaticResource PageSubtitle}" Text="{Binding BoardText}" />
+                <TextBlock Style="{StaticResource Muted}" TextWrapping="Wrap" Margin="0,0,0,12"
+                           Text="MSI anakartlarda BIOS, Windows'tan değil BIOS içindeki M-Flash aracıyla güncellenir. Bu yardımcı indirdiğiniz dosyayı denetler, USB belleğe hazırlar ve adımları gösterir; BIOS'a kendisi yazmaz." />
+
+                <!-- 1. Package -->
+                <TextBlock Style="{StaticResource SectionTitle}" Text="1. BIOS dosyası" />
+                <ui:Card Padding="16,12" Margin="0,0,0,6">
+                    <StackPanel>
+                        <DockPanel>
+                            <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+                                <ui:Button Content="Dosya seç" Icon="{ui:SymbolIcon FolderOpen24}" Command="{Binding BrowseCommand}" Margin="0,0,8,0" />
+                                <ui:Button Content="MSI sayfası" Icon="{ui:SymbolIcon Open24}" Command="{Binding OpenSupportCommand}"
+                                           Visibility="{Binding SupportUrl, Converter={StaticResource NullToVis}}" />
+                            </StackPanel>
+                            <TextBlock Text="{Binding ZipPath}" TextTrimming="CharacterEllipsis" VerticalAlignment="Center" Margin="0,0,12,0"
+                                       Foreground="{DynamicResource TextFillColorPrimaryBrush}" />
+                        </DockPanel>
+                        <TextBlock Style="{StaticResource Muted}" Text="{Binding NoPackageText}" TextWrapping="Wrap" Margin="0,6,0,0"
+                                   Visibility="{Binding HasPackage, Converter={StaticResource InverseBoolToVis}}" />
+                        <ItemsControl ItemsSource="{Binding Checks}" Margin="0,8,0,0">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <Grid Margin="0,3">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="Auto" />
+                                            <ColumnDefinition Width="*" />
+                                        </Grid.ColumnDefinitions>
+                                        <Ellipse Width="10" Height="10" Fill="{Binding Level, Converter={StaticResource StatusBrush}}" VerticalAlignment="Top" Margin="0,5,12,0" />
+                                        <StackPanel Grid.Column="1">
+                                            <TextBlock Text="{Binding Title}" FontWeight="SemiBold" Foreground="{DynamicResource TextFillColorPrimaryBrush}" />
+                                            <TextBlock Style="{StaticResource Muted}" Text="{Binding Detail}" TextWrapping="Wrap" />
+                                        </StackPanel>
+                                    </Grid>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                        <TextBlock Style="{StaticResource Muted}" Text="{Binding ReleaseNotes}" TextWrapping="Wrap" Margin="22,8,0,0" FontFamily="Consolas"
+                                   Visibility="{Binding ReleaseNotes, Converter={StaticResource NullToVis}}" />
+                    </StackPanel>
+                </ui:Card>
+
+                <!-- 2. USB -->
+                <TextBlock Style="{StaticResource SectionTitle}" Text="2. USB bellek (FAT32)" />
+                <ui:Card Padding="16,12" Margin="0,0,0,6">
+                    <StackPanel>
+                        <DockPanel>
+                            <ui:Button DockPanel.Dock="Right" Content="Yenile" Icon="{ui:SymbolIcon ArrowClockwise24}" Command="{Binding RefreshDrivesCommand}" Margin="8,0,0,0" />
+                            <ComboBox ItemsSource="{Binding Drives}" SelectedItem="{Binding SelectedDrive}" DisplayMemberPath="Display" />
+                        </DockPanel>
+                        <TextBlock Text="{Binding DriveProblem}" TextWrapping="Wrap" Margin="0,8,0,0" Foreground="#D29922"
+                                   Visibility="{Binding DriveProblem, Converter={StaticResource NullToVis}}" />
+                    </StackPanel>
+                </ui:Card>
+
+                <!-- 3. Prepare -->
+                <TextBlock Style="{StaticResource SectionTitle}" Text="3. Hazırla" />
+                <ui:Card Padding="16,12" Margin="0,0,0,6">
+                    <StackPanel>
+                        <StackPanel Orientation="Horizontal">
+                            <ui:Button Content="USB belleğe hazırla" Appearance="Primary" Icon="{ui:SymbolIcon UsbStick24}" Command="{Binding PrepareCommand}" />
+                            <ui:ProgressRing IsIndeterminate="True" Width="20" Height="20" Margin="12,0,0,0"
+                                             Visibility="{Binding IsBusy, Converter={StaticResource BoolToVis}}" />
+                        </StackPanel>
+                        <TextBlock Style="{StaticResource Body}" Text="{Binding Status}" TextWrapping="Wrap" Margin="0,8,0,0"
+                                   Visibility="{Binding Status, Converter={StaticResource NullToVis}}" />
+                        <StackPanel Margin="0,10,0,0" Visibility="{Binding IsDone, Converter={StaticResource BoolToVis}}">
+                            <TextBlock Style="{StaticResource Muted}" Text="{Binding SavedSettings}" TextWrapping="Wrap" Margin="0,0,0,10"
+                                       Visibility="{Binding SavedSettings, Converter={StaticResource NullToVis}}" />
+                            <TextBlock Text="Şimdi BIOS'u güncellemek için:" FontWeight="SemiBold" Foreground="{DynamicResource TextFillColorPrimaryBrush}" Margin="0,0,0,4" />
+                            <ItemsControl ItemsSource="{Binding Steps}">
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate>
+                                        <TextBlock Style="{StaticResource Body}" Text="{Binding}" TextWrapping="Wrap" Margin="0,2" />
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                        </StackPanel>
+                    </StackPanel>
+                </ui:Card>
+            </StackPanel>
+        </ScrollViewer>
+    </Grid>
+</ui:FluentWindow>

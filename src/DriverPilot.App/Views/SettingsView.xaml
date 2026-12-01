@@ -1,0 +1,95 @@
+<UserControl x:Class="DriverPilot.App.Views.SettingsView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml">
+    <ScrollViewer VerticalScrollBarVisibility="Auto" Padding="28,20,16,20">
+        <StackPanel Margin="0,0,12,0" MaxWidth="860" HorizontalAlignment="Left">
+            <TextBlock Style="{StaticResource PageTitle}" Text="Ayarlar" />
+            <TextBlock Style="{StaticResource PageSubtitle}" Text="Güncelleme politikası. IT yöneticileri aynı ayarları policy.json dosyasıyla tüm bilgisayarlara dağıtabilir." />
+
+            <ui:Card Padding="16,12" Margin="0,0,0,6">
+                <Grid>
+                    <Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
+                    <StackPanel Margin="0,0,20,0">
+                        <TextBlock Text="Haftalık arka plan kontrolü" FontWeight="SemiBold" Foreground="{DynamicResource TextFillColorPrimaryBrush}" />
+                        <TextBlock Style="{StaticResource Muted}" Text="Her pazartesi sessizce sürücü ve temizlik taraması yapılır; yalnızca önemli bir güncelleme, 2 GB'tan fazla gereksiz dosya veya 2 yıldan eski anakart BIOS'u varsa bildirim gösterilir. Hiçbir şey otomatik kurulmaz. (Hemen kaydedilir.)" />
+                    </StackPanel>
+                    <ui:ToggleSwitch Grid.Column="1" IsChecked="{Binding BackgroundCheckEnabled}" />
+                </Grid>
+            </ui:Card>
+            <ui:Card Padding="16,12" Margin="0,0,0,6">
+                <Grid>
+                    <Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
+                    <StackPanel Margin="0,0,20,0">
+                        <TextBlock Text="Geri yükleme noktası oluştur" FontWeight="SemiBold" Foreground="{DynamicResource TextFillColorPrimaryBrush}" />
+                        <TextBlock Style="{StaticResource Muted}" Text="Her sürücü kurulumundan önce Windows Sistem Geri Yükleme noktası alınır. Kapatılması önerilmez." />
+                    </StackPanel>
+                    <ui:ToggleSwitch Grid.Column="1" IsChecked="{Binding CreateRestorePoint}" />
+                </Grid>
+            </ui:Card>
+            <ui:Card Padding="16,12" Margin="0,0,0,6">
+                <Grid>
+                    <Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
+                    <StackPanel Margin="0,0,20,0">
+                        <TextBlock Text="Mevcut sürücüyü yedekle" FontWeight="SemiBold" Foreground="{DynamicResource TextFillColorPrimaryBrush}" />
+                        <TextBlock Style="{StaticResource Muted}" Text="Güncellenen aygıtın mevcut sürücü paketi dışa aktarılır; Geçmiş sayfasından geri alınabilir." />
+                    </StackPanel>
+                    <ui:ToggleSwitch Grid.Column="1" IsChecked="{Binding BackupDrivers}" />
+                </Grid>
+            </ui:Card>
+            <ui:Card Padding="16,12" Margin="0,0,0,6">
+                <Grid>
+                    <Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
+                    <StackPanel Margin="0,0,20,0">
+                        <TextBlock Text="İsteğe bağlı güncellemeleri göster" FontWeight="SemiBold" Foreground="{DynamicResource TextFillColorPrimaryBrush}" />
+                        <TextBlock Style="{StaticResource Muted}" Text="Çalışan Windows sürücüsünün yerine geçen üretici sürücüleri." />
+                    </StackPanel>
+                    <ui:ToggleSwitch Grid.Column="1" IsChecked="{Binding AllowOptional}" />
+                </Grid>
+            </ui:Card>
+            <ui:Card Padding="16,12" Margin="0,0,0,6">
+                <Grid>
+                    <Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
+                    <StackPanel Margin="0,0,20,0">
+                        <TextBlock Text="BIOS güncellemelerine izin ver" FontWeight="SemiBold" Foreground="{DynamicResource TextFillColorPrimaryBrush}" />
+                        <TextBlock Style="{StaticResource Muted}" Text="Kapalıyken BIOS hiçbir zaman otomatik kurulmaz; yalnızca bilgi kartları (ör. &quot;BIOS'u kontrol edin&quot;) gösterilir. Açıksa Dell/HP/Lenovo BIOS paketleri de listelenir ve kurulabilir; dizüstünde şarj adaptörü takılı olmalıdır." />
+                    </StackPanel>
+                    <ui:ToggleSwitch Grid.Column="1" IsChecked="{Binding AllowBios}" />
+                </Grid>
+            </ui:Card>
+            <ui:Card Padding="16,12" Margin="0,0,0,6">
+                <Grid>
+                    <Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
+                    <StackPanel Margin="0,0,20,0">
+                        <TextBlock Text="Yeni sürümleri bekleme süresi (gün)" FontWeight="SemiBold" Foreground="{DynamicResource TextFillColorPrimaryBrush}" />
+                        <TextBlock Style="{StaticResource Muted}" Text="Yayınlanalı bu kadar gün olmayan sürücüler önerilmez. Şirketlerde 7-14 gün önerilir; 0 = hemen." />
+                    </StackPanel>
+                    <ui:NumberBox Grid.Column="1" Value="{Binding MinimumReleaseAgeDays}" Minimum="0" Maximum="365" Width="130" SpinButtonPlacementMode="Inline" />
+                </Grid>
+            </ui:Card>
+
+            <StackPanel Orientation="Horizontal" Margin="0,10,0,0">
+                <ui:Button Content="Kaydet" Appearance="Primary" Icon="{ui:SymbolIcon Save24}" Command="{Binding SaveCommand}" Margin="0,0,12,0" />
+                <TextBlock Style="{StaticResource Body}" Text="{Binding StatusMessage}" VerticalAlignment="Center" />
+            </StackPanel>
+
+            <TextBlock Style="{StaticResource SectionTitle}" Text="Hakkında" />
+            <ui:Card Padding="16,12">
+                <StackPanel>
+                    <TextBlock Style="{StaticResource Body}">
+                        <Run Text="DriverPilot " FontWeight="SemiBold" /><Run Text="{Binding Version, Mode=OneWay}" />
+                    </TextBlock>
+                    <TextBlock Style="{StaticResource Muted}" Margin="0,4,0,8"
+                               Text="Sürücüler yalnızca resmi kaynaklardan indirilir: Windows Update, Dell / HP / Lenovo katalogları ve bileşen üreticileri. Reklam yok, paketlenmiş yazılım yok." />
+                    <TextBlock Style="{StaticResource Muted}">
+                        <Run Text="Veri klasörü: " /><Run Text="{Binding DataFolder, Mode=OneWay}" />
+                    </TextBlock>
+                    <TextBlock Style="{StaticResource Muted}">
+                        <Run Text="Politika dosyası: " /><Run Text="{Binding PolicyFile, Mode=OneWay}" />
+                    </TextBlock>
+                    <ui:Button Content="Veri klasörünü aç" Icon="{ui:SymbolIcon Open24}" Command="{Binding OpenDataFolderCommand}" Margin="0,10,0,0" />
+                </StackPanel>
+            </ui:Card>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

@@ -1,0 +1,10 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/DriverPilot.App/DriverPilot.App.csproj" />
+    <Project Path="src/DriverPilot.Cli/DriverPilot.Cli.csproj" />
+    <Project Path="src/DriverPilot.Core/DriverPilot.Core.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/DriverPilot.Tests/DriverPilot.Tests.csproj" />
+  </Folder>
+</Solution>

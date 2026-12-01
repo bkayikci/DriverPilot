@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?><LookupValueSearch><LookupValues><LookupValue RequiresProduct="True" ParentID="1" IsSelectLess="False">
+<Name>GeForce RTX 50 Series (Notebooks)</Name>
+<Value>133</Value>
+</LookupValue><LookupValue RequiresProduct="True" ParentID="1" IsSelectLess="False">
+<Name>GeForce RTX 50 Series</Name>
+<Value>131</Value>
+</LookupValue><LookupValue RequiresProduct="True" ParentID="1" IsSelectLess="False">
+<Name>GeForce RTX 40 Series (Notebooks)</Name>
+<Value>129</Value>
+</LookupValue><LookupValue RequiresProduct="True" ParentID="1" IsSelectLess="False">
+<Name>GeForce RTX 40 Series</Name>
+<Value>127</Value>
+</LookupValue><LookupValue RequiresProduct="True" ParentID="1" IsSelectLess="False">
+<Name>GeForce RTX 30 Series (Notebooks)</Name>
+<Value>123</Value>
+</LookupValue><LookupValue RequiresProduct="True" ParentID="1" IsSelectLess="False">
+<Name>GeForce RTX 30 Series</Name>
+<Value>120</Value>
+</LookupValue><LookupValue RequiresProduct="True" ParentID="1" IsSelectLess="False">
+<Name>GeForce RTX 20 Series (Notebooks)</Name>
+<Value>111</Value>
+</LookupValue><LookupValue RequiresProduct="True" ParentID="1" IsSelectLess="False">
+<Name>GeForce RTX 20 Series</Name>
+<Value>107</Value>
+</LookupValue><LookupValue RequiresProduct="True" ParentID="3" IsSelectLess="True">
+<Name>Quadro RTX Series</Name>
+<Value>109</Value>
+</LookupValue><LookupValue RequiresProduct="True" ParentID="3" IsSelectLess="True">
+<Name>Quadro RTX Series (Notebooks)</Name>
+<Value>116</Value>
+</LookupValue><LookupValue RequiresProduct="True" ParentID="3" IsSelectLess="True">
+<Name>Quadro Blade/Embedded Series </Name>
+<Value>65</Value>
+</LookupValue></LookupValues></LookupValueSearch>

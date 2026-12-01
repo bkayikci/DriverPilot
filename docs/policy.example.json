@@ -1,0 +1,13 @@
+{
+  "allowBios": false,
+  "allowFirmware": true,
+  "allowOptional": false,
+  "createRestorePoint": true,
+  "backupDrivers": true,
+  "disabledProviders": [],
+  "excludedHardwareIds": [],
+  "excludedTitlePatterns": [
+    "(?i)beta"
+  ],
+  "minimumReleaseAgeDays": 7
+}

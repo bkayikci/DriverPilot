@@ -1,0 +1,423 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<PnpUtil Version="10.0.26200" Command="/enum-drivers /devices /format xml">
+    <Driver DriverName="oem9.inf">
+        <OriginalName>amdgpio2.inf</OriginalName>
+        <ProviderName>Advanced Micro Devices, Inc</ProviderName>
+        <ClassName>System</ClassName>
+        <ClassGuid>{4d36e97d-e325-11ce-bfc1-08002be10318}</ClassGuid>
+        <DriverVersion>04/05/2024 2.2.0.133</DriverVersion>
+        <SignerName>Microsoft Windows Hardware Compatibility Publisher</SignerName>
+        <CatalogAttributes>
+            <Attribute>Universal</Attribute>
+        </CatalogAttributes>
+        <WhcpVersion>Unknown</WhcpVersion>
+        <Devices>
+            <Device InstanceId="ACPI\AMDI0030\0">
+                <DeviceDescription>AMD GPIO Controller</DeviceDescription>
+                <Status>Started</Status>
+            </Device>
+        </Devices>
+    </Driver>
+    <Driver DriverName="oem6.inf">
+        <OriginalName>amdgpio3.inf</OriginalName>
+        <ProviderName>Advanced Micro Devices, Inc.</ProviderName>
+        <ClassName>System</ClassName>
+        <ClassGuid>{4d36e97d-e325-11ce-bfc1-08002be10318}</ClassGuid>
+        <DriverVersion>03/09/2020 2.0.1.0</DriverVersion>
+        <SignerName>Microsoft Windows Hardware Compatibility Publisher</SignerName>
+        <CatalogAttributes>
+            <Attribute>Universal</Attribute>
+        </CatalogAttributes>
+        <WhcpVersion>Unknown</WhcpVersion>
+        <Devices>
+            <Device InstanceId="ACPI\AMDIF030\0">
+                <DeviceDescription>AMD GPIO Controller</DeviceDescription>
+                <Status>Started</Status>
+            </Device>
+        </Devices>
+    </Driver>
+    <Driver DriverName="oem7.inf">
+        <OriginalName>amdpcidev.inf</OriginalName>
+        <ProviderName>Advanced Micro Devices</ProviderName>
+        <ClassName>System</ClassName>
+        <ClassGuid>{4d36e97d-e325-11ce-bfc1-08002be10318}</ClassGuid>
+        <DriverVersion>10/27/2022 1.0.0.90</DriverVersion>
+        <SignerName>Microsoft Windows Hardware Compatibility Publisher</SignerName>
+        <CatalogAttributes>
+            <Attribute>Universal</Attribute>
+        </CatalogAttributes>
+        <WhcpVersion>Unknown</WhcpVersion>
+        <Devices>
+            <Device InstanceId="PCI\VEN_1022&amp;DEV_1485&amp;SUBSYS_7B891462&amp;REV_00\4&amp;0a000004&amp;0&amp;0041">
+                <DeviceDescription>AMD PCI</DeviceDescription>
+                <Status>Started</Status>
+            </Device>
+            <Device InstanceId="PCI\VEN_1022&amp;DEV_148A&amp;SUBSYS_7B891462&amp;REV_00\4&amp;0a000005&amp;0&amp;0039">
+                <DeviceDescription>AMD PCI</DeviceDescription>
+                <Status>Started</Status>
+            </Device>
+        </Devices>
+    </Driver>
+    <Driver DriverName="oem8.inf">
+        <OriginalName>amdpsp.inf</OriginalName>
+        <ProviderName>Advanced Micro Devices Inc.</ProviderName>
+        <ClassName>SecurityDevices</ClassName>
+        <ClassGuid>{d94ee5d8-d189-4994-83d2-f68d7d41b0e6}</ClassGuid>
+        <DriverVersion>03/06/2020 4.13.0.0</DriverVersion>
+        <SignerName>Microsoft Windows Hardware Compatibility Publisher</SignerName>
+        <CatalogAttributes>
+            <Attribute>Universal</Attribute>
+        </CatalogAttributes>
+        <WhcpVersion>Unknown</WhcpVersion>
+        <Devices>
+            <Device InstanceId="PCI\VEN_1022&amp;DEV_1486&amp;SUBSYS_7B891462&amp;REV_00\4&amp;0a000006&amp;0&amp;0141">
+                <DeviceDescription>AMD PSP 11.0 Device</DeviceDescription>
+                <Status>Started</Status>
+            </Device>
+        </Devices>
+    </Driver>
+    <Driver DriverName="oem19.inf">
+        <OriginalName>appleusb.inf</OriginalName>
+        <ProviderName>Apple, Inc.</ProviderName>
+        <ClassName>USBDevice</ClassName>
+        <ClassGuid>{88bae032-5a81-49f0-bc3d-a4ff138216d6}</ClassGuid>
+        <DriverVersion>06/14/2023 538.0.0.0</DriverVersion>
+        <SignerName>Microsoft Windows Hardware Compatibility Publisher</SignerName>
+        <CatalogAttributes>
+            <Attribute>Universal</Attribute>
+        </CatalogAttributes>
+        <WhcpVersion>Unknown</WhcpVersion>
+        <Devices>
+            <Device InstanceId="USB\VID_05AC&amp;PID_12A8\TESTSERIAL0001">
+                <DeviceDescription>Apple Mobile Device USB Composite Device</DeviceDescription>
+                <Status>Disconnected</Status>
+            </Device>
+        </Devices>
+    </Driver>
+    <Driver DriverName="oem11.inf">
+        <OriginalName>logi_lamparray_usb.inf</OriginalName>
+        <ProviderName>Logitech</ProviderName>
+        <ClassName>USB</ClassName>
+        <ClassGuid>{36fc9e60-c465-11cf-8056-444553540000}</ClassGuid>
+        <DriverVersion>02/27/2026 1.1.84.7627</DriverVersion>
+        <SignerName>Microsoft Windows Hardware Compatibility Publisher</SignerName>
+        <CatalogAttributes>
+            <Attribute>Universal</Attribute>
+            <Attribute>Attested</Attribute>
+        </CatalogAttributes>
+        <WhcpVersion>Unknown</WhcpVersion>
+        <Devices>
+            <Device InstanceId="USB\VID_046D&amp;PID_C092\TESTSERIAL0002">
+                <DeviceDescription>G203 LIGHTSYNC</DeviceDescription>
+                <Status>Started</Status>
+            </Device>
+        </Devices>
+    </Driver>
+    <Driver DriverName="oem4.inf">
+        <OriginalName>nvppc.inf</OriginalName>
+        <ProviderName>NVIDIA</ProviderName>
+        <ClassName>USB</ClassName>
+        <ClassGuid>{36fc9e60-c465-11cf-8056-444553540000}</ClassGuid>
+        <DriverVersion>03/15/2026 1.52.831.832</DriverVersion>
+        <SignerName>Microsoft Windows Hardware Compatibility Publisher</SignerName>
+        <CatalogAttributes>
+            <Attribute>Declarative</Attribute>
+        </CatalogAttributes>
+        <WhcpVersion>Unknown</WhcpVersion>
+    </Driver>
+    <Driver DriverName="oem5.inf">
+        <OriginalName>smbusamd.inf</OriginalName>
+        <ProviderName>Advanced Micro Devices, Inc</ProviderName>
+        <ClassName>System</ClassName>
+        <ClassGuid>{4d36e97d-e325-11ce-bfc1-08002be10318}</ClassGuid>
+        <DriverVersion>09/15/2022 5.12.0.38</DriverVersion>
+        <SignerName>Microsoft Windows Hardware Compatibility Publisher</SignerName>
+        <CatalogAttributes>
+            <Attribute>Declarative</Attribute>
+        </CatalogAttributes>
+        <WhcpVersion>Unknown</WhcpVersion>
+        <Devices>
+            <Device InstanceId="PCI\VEN_1022&amp;DEV_790B&amp;SUBSYS_7B891462&amp;REV_61\3&amp;0a000007&amp;0&amp;A0">
+                <DeviceDescription>AMD SMBus</DeviceDescription>
+                <Status>Stopped</Status>
+            </Device>
+        </Devices>
+    </Driver>
+    <Driver DriverName="oem1.inf">
+        <OriginalName>sshid.inf</OriginalName>
+        <ProviderName>SteelSeries ApS</ProviderName>
+        <ClassName>HIDClass</ClassName>
+        <ClassGuid>{745a17a0-74d3-11d0-b6fe-00a0c90f57da}</ClassGuid>
+        <DriverVersion>02/23/2022 2.8.0.0</DriverVersion>
+        <SignerName>Microsoft Windows Hardware Compatibility Publisher</SignerName>
+        <CatalogAttributes>
+            <Attribute>Universal</Attribute>
+        </CatalogAttributes>
+        <WhcpVersion>Unknown</WhcpVersion>
+        <Devices>
+            <Device InstanceId="USB\VID_1038&amp;PID_161C&amp;MI_00\7&amp;0a000008&amp;0&amp;0000">
+                <DeviceDescription>SteelSeries Apex 5</DeviceDescription>
+                <Status>Started</Status>
+            </Device>
+            <Device InstanceId="USB\VID_1038&amp;PID_161C&amp;MI_02\7&amp;0a000009&amp;0&amp;0002">
+                <DeviceDescription>SteelSeries Apex 5</DeviceDescription>
+                <Status>Started</Status>
+            </Device>
+        </Devices>
+    </Driver>
+    <Driver DriverName="oem12.inf">
+        <OriginalName>steelseriesggext.inf</OriginalName>
+        <ProviderName>SteelSeries ApS</ProviderName>
+        <ClassName>Extension</ClassName>
+        <ClassGuid>{e2f84ce7-8efa-411c-aa69-97454ca4cb57}</ClassGuid>
+        <ExtensionId>{19f2e83e-4150-4cfe-aecd-1f4e17825139}</ExtensionId>
+        <DriverVersion>06/11/2026 1.0.18.0</DriverVersion>
+        <SignerName>Microsoft Windows Hardware Compatibility Publisher</SignerName>
+        <CatalogAttributes>
+            <Attribute>Universal</Attribute>
+        </CatalogAttributes>
+        <WhcpVersion>Unknown</WhcpVersion>
+        <Devices>
+            <Device InstanceId="USB\VID_1038&amp;PID_161C\6&amp;0a00000a&amp;0&amp;4">
+                <DeviceDescription>USB Bile■ik Ayg²t</DeviceDescription>
+                <Status>Started</Status>
+            </Device>
+        </Devices>
+    </Driver>
+    <Driver DriverName="oem22.inf">
+        <OriginalName>vmci.inf</OriginalName>
+        <ProviderName>Broadcom Inc.</ProviderName>
+        <ClassName>System</ClassName>
+        <ClassGuid>{4d36e97d-e325-11ce-bfc1-08002be10318}</ClassGuid>
+        <DriverVersion>03/17/2025 9.8.30.0</DriverVersion>
+        <SignerName>Microsoft Windows Hardware Compatibility Publisher</SignerName>
+        <CatalogAttributes>
+            <Attribute>Universal</Attribute>
+        </CatalogAttributes>
+        <WhcpVersion>Unknown</WhcpVersion>
+        <Devices>
+            <Device InstanceId="ROOT\VMWVMCIHOSTDEV\0000">
+                <DeviceDescription>VMware VMCI Host Device</DeviceDescription>
+                <Status>Started</Status>
+            </Device>
+        </Devices>
+    </Driver>
+    <Driver DriverName="oem2.inf">
+        <OriginalName>vmusb.inf</OriginalName>
+        <ProviderName>Broadcom Inc.</ProviderName>
+        <ClassName>USB</ClassName>
+        <ClassGuid>{36fc9e60-c465-11cf-8056-444553540000}</ClassGuid>
+        <DriverVersion>02/27/2025 4.3.1.8</DriverVersion>
+        <SignerName>Microsoft Windows Hardware Compatibility Publisher</SignerName>
+        <CatalogAttributes>
+            <Attribute>Universal</Attribute>
+        </CatalogAttributes>
+        <WhcpVersion>Unknown</WhcpVersion>
+        <Devices>
+            <Device InstanceId="USB\Vid_0E0F&amp;Pid_0001\TESTSERIAL0003">
+                <DeviceDescription>VMware USB Device</DeviceDescription>
+                <Status>Disconnected</Status>
+            </Device>
+        </Devices>
+    </Driver>
+    <Driver DriverName="oem10.inf">
+        <OriginalName>luac2025s_2.3.7.10.inf</OriginalName>
+        <ProviderName>Logitech</ProviderName>
+        <ClassName>MEDIA</ClassName>
+        <ClassGuid>{4d36e96c-e325-11ce-bfc1-08002be10318}</ClassGuid>
+        <DriverVersion>07/22/2025 2.3.7.10</DriverVersion>
+        <SignerName>Microsoft Windows Hardware Compatibility Publisher</SignerName>
+        <CatalogAttributes>
+            <Attribute>Declarative</Attribute>
+            <Attribute>Attested</Attribute>
+        </CatalogAttributes>
+        <WhcpVersion>Unknown</WhcpVersion>
+        <Devices>
+            <Device InstanceId="USB\VID_046D&amp;PID_0826&amp;MI_00\7&amp;0a00000b&amp;0&amp;0000">
+                <DeviceDescription>Logi C525 HD WebCam</DeviceDescription>
+                <Status>Started</Status>
+            </Device>
+        </Devices>
+    </Driver>
+    <Driver DriverName="oem17.inf">
+        <OriginalName>ndiswgc_lwf.inf</OriginalName>
+        <ProviderName>NT KERNEL</ProviderName>
+        <ClassName>NetService</ClassName>
+        <ClassGuid>{4d36e974-e325-11ce-bfc1-08002be10318}</ClassGuid>
+        <DriverVersion>06/13/2025 3.7.1.1</DriverVersion>
+        <SignerName>Microsoft Windows Hardware Compatibility Publisher</SignerName>
+        <CatalogAttributes>
+            <Attribute>Universal</Attribute>
+            <Attribute>Attested</Attribute>
+        </CatalogAttributes>
+        <WhcpVersion>Unknown</WhcpVersion>
+    </Driver>
+    <Driver DriverName="oem21.inf">
+        <OriginalName>netadapter.inf</OriginalName>
+        <ProviderName>Broadcom Inc.</ProviderName>
+        <ClassName>Net</ClassName>
+        <ClassGuid>{4d36e972-e325-11ce-bfc1-08002be10318}</ClassGuid>
+        <DriverVersion>12/17/2025 25.0.0.1</DriverVersion>
+        <SignerName>Microsoft Windows Hardware Compatibility Publisher</SignerName>
+        <CatalogAttributes>
+            <Attribute>Legacy</Attribute>
+        </CatalogAttributes>
+        <WhcpVersion>Unknown</WhcpVersion>
+        <Devices>
+            <Device InstanceId="ROOT\VMWARE\0000">
+                <DeviceDescription>VMware Virtual Ethernet Adapter for VMnet1</DeviceDescription>
+                <Status>Started</Status>
+            </Device>
+            <Device InstanceId="ROOT\VMWARE\0001">
+                <DeviceDescription>VMware Virtual Ethernet Adapter for VMnet8</DeviceDescription>
+                <Status>Started</Status>
+            </Device>
+        </Devices>
+    </Driver>
+    <Driver DriverName="oem20.inf">
+        <OriginalName>netbridge.inf</OriginalName>
+        <ProviderName>Broadcom Inc.</ProviderName>
+        <ClassName>NetService</ClassName>
+        <ClassGuid>{4d36e974-e325-11ce-bfc1-08002be10318}</ClassGuid>
+        <DriverVersion>12/17/2025 25.0.0.1</DriverVersion>
+        <SignerName>Microsoft Windows Hardware Compatibility Publisher</SignerName>
+        <CatalogAttributes>
+            <Attribute>Legacy</Attribute>
+        </CatalogAttributes>
+        <WhcpVersion>Unknown</WhcpVersion>
+    </Driver>
+    <Driver DriverName="oem16.inf">
+        <OriginalName>nvhda.inf</OriginalName>
+        <ProviderName>NVIDIA Corporation</ProviderName>
+        <ClassName>MEDIA</ClassName>
+        <ClassGuid>{4d36e96c-e325-11ce-bfc1-08002be10318}</ClassGuid>
+        <DriverVersion>07/23/2026 1.4.6.3</DriverVersion>
+        <SignerName>Microsoft Windows Hardware Compatibility Publisher</SignerName>
+        <CatalogAttributes>
+            <Attribute>Universal</Attribute>
+        </CatalogAttributes>
+        <WhcpVersion>Unknown</WhcpVersion>
+        <Devices>
+            <Device InstanceId="HDAUDIO\FUNC_01&amp;VEN_10DE&amp;DEV_009E&amp;SUBSYS_14623970&amp;REV_1001\5&amp;0a00000c&amp;0&amp;0001">
+                <DeviceDescription>NVIDIA High Definition Audio</DeviceDescription>
+                <Status>Started</Status>
+            </Device>
+        </Devices>
+    </Driver>
+    <Driver DriverName="oem3.inf">
+        <OriginalName>nvhda.inf</OriginalName>
+        <ProviderName>NVIDIA Corporation</ProviderName>
+        <ClassName>MEDIA</ClassName>
+        <ClassGuid>{4d36e96c-e325-11ce-bfc1-08002be10318}</ClassGuid>
+        <DriverVersion>03/15/2026 1.4.5.7</DriverVersion>
+        <SignerName>Microsoft Windows Hardware Compatibility Publisher</SignerName>
+        <CatalogAttributes>
+            <Attribute>Declarative</Attribute>
+        </CatalogAttributes>
+        <WhcpVersion>Unknown</WhcpVersion>
+    </Driver>
+    <Driver DriverName="oem15.inf">
+        <OriginalName>nvlei.inf</OriginalName>
+        <ProviderName>NVIDIA</ProviderName>
+        <ClassName>Display</ClassName>
+        <ClassGuid>{4d36e968-e325-11ce-bfc1-08002be10318}</ClassGuid>
+        <DriverVersion>08/24/2026 32.0.16.1664</DriverVersion>
+        <SignerName>Microsoft Windows Hardware Compatibility Publisher</SignerName>
+        <CatalogAttributes>
+            <Attribute>Declarative</Attribute>
+        </CatalogAttributes>
+        <WhcpVersion>Unknown</WhcpVersion>
+        <Devices>
+            <Device InstanceId="PCI\VEN_10DE&amp;DEV_2486&amp;SUBSYS_39701462&amp;REV_A1\4&amp;0a00000d&amp;0&amp;0019">
+                <DeviceDescription>NVIDIA GeForce RTX 3060 Ti</DeviceDescription>
+                <Status>Started</Status>
+            </Device>
+        </Devices>
+    </Driver>
+    <Driver DriverName="oem0.inf">
+        <OriginalName>prnms009.inf</OriginalName>
+        <ProviderName>Microsoft</ProviderName>
+        <ClassName>Printer</ClassName>
+        <ClassGuid>{4d36e979-e325-11ce-bfc1-08002be10318}</ClassGuid>
+        <ClassVersion>4.0</ClassVersion>
+        <DriverVersion>06/21/2006 10.0.26100.4484</DriverVersion>
+        <SignerName>Microsoft Windows</SignerName>
+        <CatalogAttributes>
+            <Attribute>Legacy</Attribute>
+        </CatalogAttributes>
+        <WhcpVersion>Unknown</WhcpVersion>
+    </Driver>
+    <Driver DriverName="oem14.inf">
+        <OriginalName>steelseriesggswc.inf</OriginalName>
+        <ProviderName>SteelSeries ApS</ProviderName>
+        <ClassName>SoftwareComponent</ClassName>
+        <ClassGuid>{5c4c3332-344d-483c-8739-259e934c9cc8}</ClassGuid>
+        <DriverVersion>11/18/2025 1.3.3.0</DriverVersion>
+        <SignerName>Microsoft Windows Hardware Compatibility Publisher</SignerName>
+        <CatalogAttributes>
+            <Attribute>Declarative</Attribute>
+        </CatalogAttributes>
+        <WhcpVersion>Unknown</WhcpVersion>
+        <Devices>
+            <Device InstanceId="SWD\DRIVERENUM\{00000000-0000-0000-0000-000000000001}#STEELSERIES_GG_INSTALL_COMPONENT&amp;7&amp;0a00000e&amp;0">
+                <DeviceDescription>SteelSeries GG Component</DeviceDescription>
+                <Status>Started</Status>
+            </Device>
+        </Devices>
+    </Driver>
+    <Driver DriverName="oem13.inf">
+        <OriginalName>voiceclarityep_audio_component.inf</OriginalName>
+        <ProviderName>Microsoft Corporation</ProviderName>
+        <ClassName>AudioProcessingObject</ClassName>
+        <ClassGuid>{5989fce8-9cd0-467d-8a6a-5419e31529d4}</ClassGuid>
+        <DriverVersion>06/16/2026 1.0.4.7057</DriverVersion>
+        <SignerName>Microsoft Windows Hardware Compatibility Publisher</SignerName>
+        <CatalogAttributes>
+            <Attribute>Universal</Attribute>
+        </CatalogAttributes>
+        <WhcpVersion>Unknown</WhcpVersion>
+        <Devices>
+            <Device InstanceId="SWD\DRIVERENUM\{00000000-0000-0000-0000-000000000002}#VocaEffectPack&amp;1&amp;0a00000f&amp;0">
+                <DeviceDescription>Voice Clarity</DeviceDescription>
+                <Status>Started</Status>
+            </Device>
+        </Devices>
+    </Driver>
+    <Driver DriverName="oem23.inf">
+        <OriginalName>wintun.inf</OriginalName>
+        <ProviderName>WireGuard LLC</ProviderName>
+        <ClassName>Net</ClassName>
+        <ClassGuid>{4d36e972-e325-11ce-bfc1-08002be10318}</ClassGuid>
+        <DriverVersion>10/13/2021 0.14.0.0</DriverVersion>
+        <SignerName>Microsoft Windows Hardware Compatibility Publisher</SignerName>
+        <CatalogAttributes>
+            <Attribute>Universal</Attribute>
+        </CatalogAttributes>
+        <WhcpVersion>Unknown</WhcpVersion>
+        <Devices>
+            <Device InstanceId="SWD\Wintun\{00000000-0000-0000-0000-000000000003}">
+                <DeviceDescription>Cloudflare WARP Interface Tunnel</DeviceDescription>
+                <Status>Started</Status>
+            </Device>
+        </Devices>
+    </Driver>
+    <Driver DriverName="oem18.inf">
+        <OriginalName>wiresock.inf</OriginalName>
+        <ProviderName>NT KERNEL</ProviderName>
+        <ClassName>Net</ClassName>
+        <ClassGuid>{4d36e972-e325-11ce-bfc1-08002be10318}</ClassGuid>
+        <DriverVersion>12/31/2024 1.8.0.0</DriverVersion>
+        <SignerName>Microsoft Windows Hardware Compatibility Publisher</SignerName>
+        <CatalogAttributes>
+            <Attribute>Universal</Attribute>
+            <Attribute>Attested</Attribute>
+        </CatalogAttributes>
+        <WhcpVersion>Unknown</WhcpVersion>
+        <Devices>
+            <Device InstanceId="ROOT\NET\0000">
+                <DeviceDescription>WireSock Virtual Adapter</DeviceDescription>
+                <Status>Started</Status>
+            </Device>
+        </Devices>
+    </Driver>
+</PnpUtil>

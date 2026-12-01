@@ -1,0 +1,130 @@
+<UserControl x:Class="DriverPilot.App.Views.DashboardView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml">
+    <UserControl.Resources>
+        <Style x:Key="Tile" TargetType="ui:CardAction">
+            <Setter Property="Margin" Value="0,0,12,12" />
+            <Setter Property="Padding" Value="16" />
+            <Setter Property="VerticalAlignment" Value="Stretch" />
+            <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+            <Setter Property="IsChevronVisible" Value="False" />
+        </Style>
+    </UserControl.Resources>
+    <ScrollViewer VerticalScrollBarVisibility="Auto" Padding="28,20,16,20">
+        <StackPanel>
+            <TextBlock Style="{StaticResource PageTitle}" Text="{Binding System.DisplayName, FallbackValue='Sistem algılanıyor...'}" />
+            <TextBlock Style="{StaticResource PageSubtitle}">
+                <Run Text="{Binding MachineType, Mode=OneWay}" /><Run Text=" · " /><Run Text="{Binding OsText, Mode=OneWay}" />
+            </TextBlock>
+
+            <!-- Big tiles -->
+            <UniformGrid Columns="4" Margin="0,0,-12,0">
+                <ui:CardAction Style="{StaticResource Tile}" Command="{Binding ScanDriversCommand}">
+                    <StackPanel>
+                        <StackPanel Orientation="Horizontal">
+                            <ui:SymbolIcon Symbol="ArrowSync24" FontSize="20" Foreground="{DynamicResource AccentTextFillColorPrimaryBrush}" />
+                            <TextBlock Text="Sürücüler" Margin="8,0,0,0" FontWeight="SemiBold" VerticalAlignment="Center" Foreground="{DynamicResource TextFillColorPrimaryBrush}" />
+                        </StackPanel>
+                        <TextBlock Style="{StaticResource BigNumber}" Text="{Binding UpdatesText}" Margin="0,12,0,2" FontSize="22" TextWrapping="Wrap" />
+                        <TextBlock Style="{StaticResource Muted}" Text="{Binding UpdatesDetail}" />
+                    </StackPanel>
+                </ui:CardAction>
+                <ui:CardAction Style="{StaticResource Tile}" Command="{Binding OpenCleanupCommand}">
+                    <StackPanel>
+                        <StackPanel Orientation="Horizontal">
+                            <ui:SymbolIcon Symbol="Broom24" FontSize="20" Foreground="{DynamicResource AccentTextFillColorPrimaryBrush}" />
+                            <TextBlock Text="Temizlenebilir" Margin="8,0,0,0" FontWeight="SemiBold" VerticalAlignment="Center" Foreground="{DynamicResource TextFillColorPrimaryBrush}" />
+                        </StackPanel>
+                        <TextBlock Style="{StaticResource BigNumber}" Text="{Binding CleanableText}" Margin="0,12,0,2" />
+                        <TextBlock Style="{StaticResource Muted}" Text="{Binding CleanableDetail}" />
+                    </StackPanel>
+                </ui:CardAction>
+                <ui:CardAction Style="{StaticResource Tile}" Command="{Binding OpenHealthCommand}">
+                    <StackPanel>
+                        <StackPanel Orientation="Horizontal">
+                            <ui:SymbolIcon Symbol="HeartPulse24" FontSize="20" Foreground="{DynamicResource AccentTextFillColorPrimaryBrush}" />
+                            <TextBlock Text="Sağlık" Margin="8,0,0,0" FontWeight="SemiBold" VerticalAlignment="Center" Foreground="{DynamicResource TextFillColorPrimaryBrush}" />
+                        </StackPanel>
+                        <TextBlock Style="{StaticResource BigNumber}" Text="{Binding HealthText}" Margin="0,12,0,2" />
+                        <TextBlock Style="{StaticResource Muted}" Text="{Binding HealthDetail}" />
+                    </StackPanel>
+                </ui:CardAction>
+                <ui:CardAction Style="{StaticResource Tile}" Command="{Binding OpenPerformanceCommand}">
+                    <StackPanel>
+                        <StackPanel Orientation="Horizontal">
+                            <ui:SymbolIcon Symbol="Rocket24" FontSize="20" Foreground="{DynamicResource AccentTextFillColorPrimaryBrush}" />
+                            <TextBlock Text="Açılış programları" Margin="8,0,0,0" FontWeight="SemiBold" VerticalAlignment="Center" Foreground="{DynamicResource TextFillColorPrimaryBrush}" />
+                        </StackPanel>
+                        <TextBlock Style="{StaticResource BigNumber}" Text="{Binding StartupText}" Margin="0,12,0,2" />
+                        <TextBlock Style="{StaticResource Muted}" Text="{Binding StartupDetail}" />
+                    </StackPanel>
+                </ui:CardAction>
+            </UniformGrid>
+
+            <!-- Quick actions -->
+            <ui:Card Margin="0,0,0,12" Padding="20">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <StackPanel VerticalAlignment="Center">
+                        <TextBlock Text="Tek tuşla bakım" FontSize="16" FontWeight="SemiBold" Foreground="{DynamicResource TextFillColorPrimaryBrush}" />
+                        <TextBlock Style="{StaticResource Muted}" Margin="0,4,0,0"
+                                   Text="Geçici dosyaları güvenle temizler ve sürücüleri resmi kaynaklardan (Windows Update, üretici katalogları) kontrol eder. Hiçbir sürücü siz onaylamadan kurulmaz." />
+                        <TextBlock Style="{StaticResource Body}" Margin="0,8,0,0" Text="{Binding StatusMessage}"
+                                   Visibility="{Binding StatusMessage, Converter={StaticResource NullToVis}}" />
+                        <TextBlock Margin="0,8,0,0" FontWeight="SemiBold" TextWrapping="Wrap" Text="{Binding MaintenanceResult}"
+                                   Foreground="{DynamicResource SystemFillColorSuccessBrush}"
+                                   Visibility="{Binding MaintenanceResult, Converter={StaticResource NullToVis}}" />
+                    </StackPanel>
+                    <StackPanel Grid.Column="1" Orientation="Horizontal" Margin="16,0,0,0" VerticalAlignment="Center">
+                        <ui:ProgressRing IsIndeterminate="True" Width="22" Height="22" Margin="0,0,12,0"
+                                         Visibility="{Binding IsBusy, Converter={StaticResource BoolToVis}}" />
+                        <ui:Button Content="Bakımı başlat" Icon="{ui:SymbolIcon Sparkle24}" Appearance="Primary"
+                                   Command="{Binding RunMaintenanceCommand}" Padding="18,8" />
+                    </StackPanel>
+                </Grid>
+            </ui:Card>
+
+            <!-- Top issue -->
+            <ui:InfoBar Title="{Binding TopIssue.Title}" Message="{Binding TopIssue.Recommendation}" Severity="Warning"
+                        IsOpen="True" IsClosable="False" Margin="0,0,0,12"
+                        Visibility="{Binding TopIssue, Converter={StaticResource NullToVis}}" />
+
+            <!-- System summary -->
+            <TextBlock Style="{StaticResource SectionTitle}" Text="Bu bilgisayar" />
+            <ui:Card Padding="20">
+                <UniformGrid Columns="3">
+                    <StackPanel Margin="0,0,16,14">
+                        <TextBlock Style="{StaticResource Muted}" Text="Üretici / model" />
+                        <TextBlock Style="{StaticResource Body}" Text="{Binding System.Manufacturer}" />
+                        <TextBlock Style="{StaticResource Muted}" Text="{Binding System.Model}" />
+                    </StackPanel>
+                    <StackPanel Margin="0,0,16,14">
+                        <TextBlock Style="{StaticResource Muted}" Text="Anakart" />
+                        <TextBlock Style="{StaticResource Body}" Text="{Binding System.BaseBoardProduct}" />
+                        <TextBlock Style="{StaticResource Muted}" Text="{Binding System.BaseBoardManufacturer}" />
+                    </StackPanel>
+                    <StackPanel Margin="0,0,16,14">
+                        <TextBlock Style="{StaticResource Muted}" Text="BIOS" />
+                        <TextBlock Style="{StaticResource Body}" Text="{Binding BiosText}" />
+                    </StackPanel>
+                    <StackPanel Margin="0,0,16,0">
+                        <TextBlock Style="{StaticResource Muted}" Text="İşlemci" />
+                        <TextBlock Style="{StaticResource Body}" Text="{Binding System.CpuName}" />
+                    </StackPanel>
+                    <StackPanel Margin="0,0,16,0">
+                        <TextBlock Style="{StaticResource Muted}" Text="Ekran kartı" />
+                        <TextBlock Style="{StaticResource Body}" Text="{Binding GpuText}" />
+                    </StackPanel>
+                    <StackPanel Margin="0,0,16,0">
+                        <TextBlock Style="{StaticResource Muted}" Text="Bellek" />
+                        <TextBlock Style="{StaticResource Body}" Text="{Binding MemoryText}" />
+                    </StackPanel>
+                </UniformGrid>
+            </ui:Card>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

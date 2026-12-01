@@ -1,0 +1,678 @@
+<?xml version='1.0' encoding='utf-8'?>
+<ImagePal>
+  <Version>3</Version>
+  <HPReference>Yes</HPReference>
+  <FromCapture>0</FromCapture>
+  <DateCreated>20251009</DateCreated>
+  <DateLastModified>20261124</DateLastModified>
+  <SystemInfo>
+    <System>
+      <ComputerName>
+      </ComputerName>
+      <ProductName>HP EliteBook 830 G8 Notebook PC, HP EliteBook 840 G8 Notebook PC, HP ZBook Firefly 14 inch G8 Mobile Workstation PC, HP EliteBook 840 Aero G8 Notebook PC</ProductName>
+      <SystemID>880D</SystemID>
+      <SystemFamily>
+      </SystemFamily>
+      <SKUNumber>
+      </SKUNumber>
+      <BiosVersion2>T76 Ver. 01.26.01</BiosVersion2>
+      <BiosVersion>1A.01</BiosVersion>
+      <BiosDate>11/16/2026</BiosDate>
+      <TotalMemory>
+      </TotalMemory>
+      <OSDescription>Microsoft Windows 11 Pro</OSDescription>
+      <OSVersion>10.0.26200</OSVersion>
+      <OSBuildNumber>26200</OSBuildNumber>
+      <OSArchitecture>64-bit</OSArchitecture>
+      <ServicePack>
+      </ServicePack>
+      <EditionId>Professional</EditionId>
+      <ReleaseId>2009</ReleaseId>
+      <DisplayVersion>25H2</DisplayVersion>
+      <UserUILanguage>1033</UserUILanguage>
+      <Solutions>
+        <UpdateInfo IdRef="sp175535" BiosDate="11/16/2026">
+          <IsApplicable>
+            <BIOS Comparison="EqualTo" Family="T76" />
+          </IsApplicable>
+        </UpdateInfo>
+        <UpdateInfo IdRef="sp175535" BiosDate="11/16/2026">
+          <IsApplicable>
+            <BIOS Comparison="EqualTo" Family="T37" />
+          </IsApplicable>
+        </UpdateInfo>
+        <UpdateInfo IdRef="sp175535" BiosDate="11/16/2026">
+          <IsApplicable>
+            <BIOS Comparison="EqualTo" Family="T39" />
+          </IsApplicable>
+        </UpdateInfo>
+      </Solutions>
+    </System>
+  </SystemInfo>
+  <Devices>
+    <Device>
+      <ClassGuid>745A17A0-74D3-11D0-B6FE-00A0C90F57DA</ClassGuid>
+      <ClassName>HIDClass</ClassName>
+      <ClassDesc>Human Interface Devices</ClassDesc>
+      <FriendlyName>HP Wireless Button Driver</FriendlyName>
+      <DeviceId>ACPI\HPQ6001</DeviceId>
+      <HardwareId />
+      <Manufacturer />
+      <DriverProvider>HP Inc.</DriverProvider>
+      <DriverDate>10/23/2025</DriverDate>
+      <DriverVersion>2.1.17.7</DriverVersion>
+      <Solutions>
+        <UpdateInfo IdRef="sp173624" />
+      </Solutions>
+    </Device>
+    <Device>
+      <ClassGuid>4D36E97D-E325-11CE-BFC1-08002BE10318</ClassGuid>
+      <ClassName>System</ClassName>
+      <ClassDesc>System devices</ClassDesc>
+      <FriendlyName>Intel(R) Serial IO GPIO Host Controller - INT34C5</FriendlyName>
+      <DeviceId>ACPI\INT34C5</DeviceId>
+      <HardwareId />
+      <Manufacturer />
+      <DriverProvider>Intel Corporation</DriverProvider>
+      <DriverDate>07/13/2021</DriverDate>
+      <DriverVersion>30.100.2129.8</DriverVersion>
+      <Solutions>
+        <UpdateInfo IdRef="sp135756" />
+      </Solutions>
+    </Device>
+    <Device>
+      <ClassGuid>4D36E97D-E325-11CE-BFC1-08002BE10318</ClassGuid>
+      <ClassName>System</ClassName>
+      <ClassDesc>System devices</ClassDesc>
+      <FriendlyName>Intel(R) Serial IO GPIO Host Controller - INT34C6</FriendlyName>
+      <DeviceId>ACPI\INT34C6</DeviceId>
+      <HardwareId />
+      <Manufacturer />
+      <DriverProvider>Intel Corporation</DriverProvider>
+      <DriverDate>07/13/2021</DriverDate>
+      <DriverVersion>30.100.2129.8</DriverVersion>
+      <Solutions>
+        <UpdateInfo IdRef="sp135756" />
+      </Solutions>
+    </Device>
+    <Device>
+      <ClassGuid>4D36E97D-E325-11CE-BFC1-08002BE10318</ClassGuid>
+      <ClassName>System</ClassName>
+      <ClassDesc />
+      <FriendlyName />
+      <DeviceId>ACPI\INTC1023</DeviceId>
+      <HardwareId />
+      <Manufacturer />
+      <DriverProvider>INTEL</DriverProvider>
+      <DriverDate>07/18/1968</DriverDate>
+      <DriverVersion>10.1.43.5</DriverVersion>
+      <Flags>1</Flags>
+      <Solutions>
+        <UpdateInfo IdRef="sp151702" />
+      </Solutions>
+    </Device>
+    <Device>
+      <ClassGuid>4D36E97D-E325-11CE-BFC1-08002BE10318</ClassGuid>
+      <ClassName>System</ClassName>
+      <ClassDesc />
+      <FriendlyName />
+      <DeviceId>ACPI\INTC1024</DeviceId>
+      <HardwareId />
+      <Manufacturer />
+      <DriverProvider>INTEL</DriverProvider>
+      <DriverDate>07/18/1968</DriverDate>
+      <DriverVersion>10.1.43.5</DriverVersion>
+      <Flags>1</Flags>
+      <Solutions>
+        <UpdateInfo IdRef="sp151702" />
+      </Solutions>
+    </Device>
+    <Device>
+      <ClassGuid>4D36E97D-E325-11CE-BFC1-08002BE10318</ClassGuid>
+      <ClassName>System</ClassName>
+      <ClassDesc />
+      <FriendlyName>Intel(R) LPSS: UART #2 - 43A7</FriendlyName>
+      <DeviceId>PCI\VEN_8086&amp;DEV_43A7</DeviceId>
+      <HardwareId />
+      <Manufacturer>Intel Corporation</Manufacturer>
+      <DriverProvider>Intel Corporation</DriverProvider>
+      <DriverDate>07/13/2021</DriverDate>
+      <DriverVersion>30.100.2129.8</DriverVersion>
+      <Solutions>
+        <UpdateInfo IdRef="sp135756" />
+      </Solutions>
+    </Device>
+    <Device>
+      <ClassGuid>4D36E97D-E325-11CE-BFC1-08002BE10318</ClassGuid>
+      <ClassName>System</ClassName>
+      <ClassDesc />
+      <FriendlyName>Intel(R) LPSS: UART #0 - 43A8</FriendlyName>
+      <DeviceId>PCI\VEN_8086&amp;DEV_43A8</DeviceId>
+      <HardwareId />
+      <Manufacturer>Intel Corporation</Manufacturer>
+      <DriverProvider>Intel Corporation</DriverProvider>
+      <DriverDate>07/13/2021</DriverDate>
+      <DriverVersion>30.100.2129.8</DriverVersion>
+      <Solutions>
+        <UpdateInfo IdRef="sp135756" />
+      </Solutions>
+    </Device>
+    <Device>
+      <ClassGuid>4D36E97D-E325-11CE-BFC1-08002BE10318</ClassGuid>
+      <ClassName>System</ClassName>
+      <ClassDesc />
+      <FriendlyName>Intel(R) LPSS: UART #1 - 43A9</FriendlyName>
+      <DeviceId>PCI\VEN_8086&amp;DEV_43A9</DeviceId>
+      <HardwareId />
+      <Manufacturer>Intel Corporation</Manufacturer>
+      <DriverProvider>Intel Corporation</DriverProvider>
+      <DriverDate>07/13/2021</DriverDate>
+      <DriverVersion>30.100.2129.8</DriverVersion>
+      <Solutions>
+        <UpdateInfo IdRef="sp135756" />
+      </Solutions>
+    </Device>
+    <Device>
+      <ClassGuid>4D36E97D-E325-11CE-BFC1-08002BE10318</ClassGuid>
+      <ClassName>System</ClassName>
+      <ClassDesc />
+      <FriendlyName>Intel(R) LPSS: SPI #0 - 43AA</FriendlyName>
+      <DeviceId>PCI\VEN_8086&amp;DEV_43AA</DeviceId>
+      <HardwareId />
+      <Manufacturer>Intel Corporation</Manufacturer>
+      <DriverProvider>Intel Corporation</DriverProvider>
+      <DriverDate>07/13/2021</DriverDate>
+      <DriverVersion>30.100.2129.8</DriverVersion>
+      <Solutions>
+        <UpdateInfo IdRef="sp135756" />
+      </Solutions>
+    </Device>
+    <Device>
+      <ClassGuid>4D36E97D-E325-11CE-BFC1-08002BE10318</ClassGuid>
+      <ClassName>System</ClassName>
+      <ClassDesc />
+      <FriendlyName>Intel(R) LPSS: SPI #1 - 43AB</FriendlyName>
+      <DeviceId>PCI\VEN_8086&amp;DEV_43AB</DeviceId>
+      <HardwareId />
+      <Manufacturer>Intel Corporation</Manufacturer>
+      <DriverProvider>Intel Corporation</DriverProvider>
+      <DriverDate>07/13/2021</DriverDate>
+      <DriverVersion>30.100.2129.8</DriverVersion>
+      <Solutions>
+        <UpdateInfo IdRef="sp135756" />
+      </Solutions>
+    </Device>
+    <Device>
+      <ClassGuid>4D36E97D-E325-11CE-BFC1-08002BE10318</ClassGuid>
+      <ClassName>System</ClassName>
+      <ClassDesc />
+      <FriendlyName>Intel Serial IO Driver</FriendlyName>
+      <DeviceId>PCI\VEN_8086&amp;DEV_43AD</DeviceId>
+      <HardwareId />
+      <Manufacturer>Intel Corporation</Manufacturer>
+      <DriverProvider>Intel Corporation</DriverProvider>
+      <DriverDate>07/13/2021</DriverDate>
+      <DriverVersion>30.100.2129.8</DriverVersion>
+      <Solutions>
+        <UpdateInfo IdRef="sp135756" />
+      </Solutions>
+    </Device>
+    <Device>
+      <ClassGuid>4D36E97D-E325-11CE-BFC1-08002BE10318</ClassGuid>
+      <ClassName>System</ClassName>
+      <ClassDesc />
+      <FriendlyName>Intel Serial IO Driver</FriendlyName>
+      <DeviceId>PCI\VEN_8086&amp;DEV_43AE</DeviceId>
+      <HardwareId />
+      <Manufacturer>Intel Corporation</Manufacturer>
+      <DriverProvider>Intel Corporation</DriverProvider>
+      <DriverDate>07/13/2021</DriverDate>
+      <DriverVersion>30.100.2129.8</DriverVersion>
+      <Solutions>
+        <UpdateInfo IdRef="sp135756" />
+      </Solutions>
+    </Device>
+    <Device>
+      <ClassGuid>4D36E97D-E325-11CE-BFC1-08002BE10318</ClassGuid>
+      <ClassName>System</ClassName>
+      <ClassDesc />
+      <FriendlyName>Intel(R) LPSS: I2C Controller #6 - 43D8</FriendlyName>
+      <DeviceId>PCI\VEN_8086&amp;DEV_43D8</DeviceId>
+      <HardwareId />
+      <Manufacturer>Intel Corporation</Manufacturer>
+      <DriverProvider>Intel Corporation</DriverProvider>
+      <DriverDate>07/13/2021</DriverDate>
+      <DriverVersion>30.100.2129.8</DriverVersion>
+      <Solutions>
+        <UpdateInfo IdRef="sp135756" />
+      </Solutions>
+    </Device>
+    <Device>
+      <ClassGuid>4D36E97D-E325-11CE-BFC1-08002BE10318</ClassGuid>
+      <ClassName>System</ClassName>
+      <ClassDesc />
+      <FriendlyName>Intel(R) LPSS: I2C Controller #7 - 43D9</FriendlyName>
+      <DeviceId>PCI\VEN_8086&amp;DEV_43D9</DeviceId>
+      <HardwareId />
+      <Manufacturer>Intel Corporation</Manufacturer>
+      <DriverProvider>Intel Corporation</DriverProvider>
+      <DriverDate>07/13/2021</DriverDate>
+      <DriverVersion>30.100.2129.8</DriverVersion>
+      <Solutions>
+        <UpdateInfo IdRef="sp135756" />
+      </Solutions>
+    </Device>
+    <Device>
+      <ClassGuid>4D36E97D-E325-11CE-BFC1-08002BE10318</ClassGuid>
+      <ClassName>System</ClassName>
+      <ClassDesc />
+      <FriendlyName>Intel(R) LPSS: UART #3 - 43DA</FriendlyName>
+      <DeviceId>PCI\VEN_8086&amp;DEV_43DA</DeviceId>
+      <HardwareId />
+      <Manufacturer>Intel Corporation</Manufacturer>
+      <DriverProvider>Intel Corporation</DriverProvider>
+      <DriverDate>07/13/2021</DriverDate>
+      <DriverVersion>30.100.2129.8</DriverVersion>
+      <Solutions>
+        <UpdateInfo IdRef="sp135756" />
+      </Solutions>
+    </Device>
+    <Device>
+      <ClassGuid>4D36E968-E325-11CE-BFC1-08002BE10318</ClassGuid>
+      <ClassName>Display</ClassName>
+      <ClassDesc>Display adapters</ClassDesc>
+      <FriendlyName>Intel(R) UHD Graphics</FriendlyName>
+      <DeviceId>PCI\VEN_8086&amp;DEV_4626&amp;SUBSYS_896D103C</DeviceId>
+      <HardwareId />
+      <Manufacturer>Intel Corporation</Manufacturer>
+      <DriverProvider>Intel Corporation</DriverProvider>
+      <DriverDate>06/17/2026</DriverDate>
+      <DriverVersion>32.0.101.7088</DriverVersion>
+      <Solutions>
+        <UpdateInfo IdRef="sp174429" />
+      </Solutions>
+    </Device>
+    <Device>
+      <ClassGuid>4D36E968-E325-11CE-BFC1-08002BE10318</ClassGuid>
+      <ClassName>Display</ClassName>
+      <ClassDesc>Display adapters</ClassDesc>
+      <FriendlyName>Intel(R) UHD Graphics</FriendlyName>
+      <DeviceId>PCI\VEN_8086&amp;DEV_4626&amp;SUBSYS_896E103C</DeviceId>
+      <HardwareId />
+      <Manufacturer>Intel Corporation</Manufacturer>
+      <DriverProvider>Intel Corporation</DriverProvider>
+      <DriverDate>06/17/2026</DriverDate>
+      <DriverVersion>32.0.101.7088</DriverVersion>
+      <Solutions>
+        <UpdateInfo IdRef="sp174429" />
+      </Solutions>
+    </Device>
+    <Device>
+      <ClassGuid>4D36E968-E325-11CE-BFC1-08002BE10318</ClassGuid>
+      <ClassName>Display</ClassName>
+      <ClassDesc>Display adapters</ClassDesc>
+      <FriendlyName>Intel(R) UHD Graphics</FriendlyName>
+      <DeviceId>PCI\VEN_8086&amp;DEV_4626&amp;SUBSYS_8976103C</DeviceId>
+      <HardwareId />
+      <Manufacturer>Intel Corporation</Manufacturer>
+      <DriverProvider>Intel Corporation</DriverProvider>
+      <DriverDate>06/17/2026</DriverDate>
+      <DriverVersion>32.0.101.7088</DriverVersion>
+      <Solutions>
+        <UpdateInfo IdRef="sp174429" />
+      </Solutions>
+    </Device>
+    <Device>
+      <ClassGuid>4D36E968-E325-11CE-BFC1-08002BE10318</ClassGuid>
+      <ClassName>Display</ClassName>
+      <ClassDesc>Display adapters</ClassDesc>
+      <FriendlyName>Intel(R) UHD Graphics</FriendlyName>
+      <DeviceId>PCI\VEN_8086&amp;DEV_4626&amp;SUBSYS_8977103C</DeviceId>
+      <HardwareId />
+      <Manufacturer>Intel Corporation</Manufacturer>
+      <DriverProvider>Intel Corporation</DriverProvider>
+      <DriverDate>06/17/2026</DriverDate>
+      <DriverVersion>32.0.101.7088</DriverVersion>
+      <Solutions>
+        <UpdateInfo IdRef="sp174429" />
+      </Solutions>
+    </Device>
+    <Device>
+      <ClassGuid>4D36E97D-E325-11CE-BFC1-08002BE10318</ClassGuid>
+      <ClassName>System</ClassName>
+      <ClassDesc />
+      <FriendlyName />
+      <DeviceId>PCI\VEN_8086&amp;DEV_9A01</DeviceId>
+      <HardwareId />
+      <Manufacturer>Intel Corporation</Manufacturer>
+      <DriverProvider>INTEL</DriverProvider>
+      <DriverDate>07/18/1968</DriverDate>
+      <DriverVersion>10.1.43.5</DriverVersion>
+      <Solutions>
+        <UpdateInfo IdRef="sp151702" />
+      </Solutions>
+    </Device>
+    <Device>
+      <ClassGuid>4D36E97D-E325-11CE-BFC1-08002BE10318</ClassGuid>
+      <ClassName>System</ClassName>
+      <ClassDesc />
+      <FriendlyName />
+      <DeviceId>PCI\VEN_8086&amp;DEV_9A02</DeviceId>
+      <HardwareId />
+      <Manufacturer>Intel Corporation</Manufacturer>
+      <DriverProvider>INTEL</DriverProvider>
+      <DriverDate>07/18/1968</DriverDate>
+      <DriverVersion>10.1.43.5</DriverVersion>
+      <Flags>1</Flags>
+      <Solutions>
+        <UpdateInfo IdRef="sp151702" />
+      </Solutions>
+    </Device>
+    <Device>
+      <ClassGuid>4D36E97D-E325-11CE-BFC1-08002BE10318</ClassGuid>
+      <ClassName>System</ClassName>
+      <ClassDesc />
+      <FriendlyName />
+      <DeviceId>PCI\VEN_8086&amp;DEV_9A04</DeviceId>
+      <HardwareId />
+      <Manufacturer>Intel Corporation</Manufacturer>
+      <DriverProvider>INTEL</DriverProvider>
+      <DriverDate>07/18/1968</DriverDate>
+      <DriverVersion>10.1.43.5</DriverVersion>
+      <Flags>1</Flags>
+      <Solutions>
+        <UpdateInfo IdRef="sp151702" />
+      </Solutions>
+    </Device>
+    <Device>
+      <ClassGuid>4D36E97D-E325-11CE-BFC1-08002BE10318</ClassGuid>
+      <ClassName>System</ClassName>
+      <ClassDesc />
+      <FriendlyName />
+      <DeviceId>PCI\VEN_8086&amp;DEV_9A05</DeviceId>
+      <HardwareId />
+      <Manufacturer>Intel Corporation</Manufacturer>
+      <DriverProvider>INTEL</DriverProvider>
+      <DriverDate>07/18/1968</DriverDate>
+      <DriverVersion>10.1.43.5</DriverVersion>
+      <Solutions>
+        <UpdateInfo IdRef="sp151702" />
+      </Solutions>
+    </Device>
+    <Device>
+      <ClassGuid>5c4c3332-344d-483c-8739-259e934c9cc8</ClassGuid>
+      <ClassName>SoftwareComponent</ClassName>
+      <ClassDesc />
+      <FriendlyName />
+      <DeviceId>SWC\HPQ6001&amp;PID_61adbe</DeviceId>
+      <HardwareId />
+      <Manufacturer />
+      <DriverProvider>HP Inc.</DriverProvider>
+      <DriverDate>10/23/2025</DriverDate>
+      <DriverVersion>2.1.17.7</DriverVersion>
+      <Solutions>
+        <UpdateInfo IdRef="sp173624" />
+      </Solutions>
+    </Device>
+  </Devices>
+  <Solutions>
+    <UpdateInfo ColId="COL101260" ItemId="ob-281058-1">
+      <Id>sp135756</Id>
+      <Name>Intel Serial IO Driver</Name>
+      <Category>Driver - Chipset</Category>
+      <Version>30.100.2129.8</Version>
+      <Vendor>Intel</Vendor>
+      <ReleaseType>Routine</ReleaseType>
+      <SSMCompliant>true</SSMCompliant>
+      <DPBCompliant>true</DPBCompliant>
+      <SilentInstall>"InstallCmdWrapper.exe"</SilentInstall>
+      <Url>ftp.hp.com/pub/softpaq/sp135501-136000/sp135756.exe</Url>
+      <ReleaseNotesUrl>ftp.hp.com/pub/softpaq/sp135501-136000/sp135756.html</ReleaseNotesUrl>
+      <CvaUrl>ftp.hp.com/pub/softpaq/sp135501-136000/sp135756.cva</CvaUrl>
+      <MD5>55734dd9877b4ee49a87fb4f0f3d1784</MD5>
+      <SHA256>28848B05CFA5B71DC65989BA2D0E5E5CC0CC049A5761DDFB4C0942CB0BA21880</SHA256>
+      <Size>1051480</Size>
+      <DateReleased>2021-10-14</DateReleased>
+      <SupportedLanguages>0001,0804,0404,0405,0406,0013,0009,0025,040B,000C,0007,0408,040D,040E,0021,0010,0011,0412,0026,0027,0014,0415,0416,0816,0419,000A,041D,041E,041F,041A,041B,0424,0C04,0402,0018,081A,None</SupportedLanguages>
+      <SupportedOS>W11, W11_21H2, W11_22H2, W11_23H2, W11_24H2, W11IOT_24H2, WT64_2004, WT64_2009, WT64_21H1, WT64_21H2, WT64_22H2, WTIOT64_21H2</SupportedOS>
+      <Description>This package contains the driver that enables the Intel Serial IO Drivers to be used with supported notebook models that are running a supported operation system. Intel Serial IO Bus Drivers software stack provides drivers for these IO modules to control the serial interfaces and sensors that are connected in the Intel Serial IO buses.</Description>
+      <DetailFileInformation>
+        <FileDetail>
+          <FileName>iaLPSS2_I2C_TGL.sys</FileName>
+          <Directory>&lt;WINSYSDIR&gt;\DriverStore\FileRepository\ialpss2_i2c_tgl.inf_amd64_1308f85f1b0adf27\</Directory>
+          <Version>30.100.2129.8</Version>
+          <OS>W11_21H2</OS>
+        </FileDetail>
+        <FileDetail>
+          <FileName>iaLPSS2_I2C_TGL.sys</FileName>
+          <Directory>&lt;WINSYSDIR&gt;\DriverStore\FileRepository\ialpss2_i2c_tgl.inf_amd64_1308f85f1b0adf27\</Directory>
+          <Version>30.100.2129.8</Version>
+          <OS>W11_22H2</OS>
+        </FileDetail>
+        <FileDetail>
+          <FileName>iaLPSS2_I2C_TGL.sys</FileName>
+          <Directory>&lt;WINSYSDIR&gt;\DriverStore\FileRepository\ialpss2_i2c_tgl.inf_amd64_1308f85f1b0adf27\</Directory>
+          <Version>30.100.2129.8</Version>
+          <OS>W11_23H2</OS>
+        </FileDetail>
+      </DetailFileInformation>
+    </UpdateInfo>
+    <UpdateInfo ColId="COL123274" ItemId="ob-328354-1">
+      <Id>sp149650</Id>
+      <Name>Samsung SSD Firmware Update</Name>
+      <Category>Firmware</Category>
+      <Version>HPS4NHAV</Version>
+      <Vendor>Samsung</Vendor>
+      <ReleaseType>Routine</ReleaseType>
+      <SSMCompliant>true</SSMCompliant>
+      <DPBCompliant>false</DPBCompliant>
+      <SilentInstall>Not support</SilentInstall>
+      <Url>ftp.hp.com/pub/softpaq/sp149501-150000/sp149650.exe</Url>
+      <ReleaseNotesUrl>ftp.hp.com/pub/softpaq/sp149501-150000/sp149650.html</ReleaseNotesUrl>
+      <CvaUrl>ftp.hp.com/pub/softpaq/sp149501-150000/sp149650.cva</CvaUrl>
+      <MD5>4d75cc9e97ca89b5d95c320e1464fb43</MD5>
+      <SHA256>49A1C86288A9A7C4E1C8B87B0B2428DEE6D2EDC077A895C9CB8943756231297F</SHA256>
+      <Size>2358856</Size>
+      <DateReleased>2023-10-17</DateReleased>
+      <SupportedLanguages>0001,0804,0404,0405,0406,0013,0009,0025,040B,000C,0007,0408,040D,040E,0021,0010,0011,0412,0026,0027,0014,0415,0416,0816,0419,000A,041D,041E,041F,041A,041B,0424,0C04,0402,0018,081A,None</SupportedLanguages>
+      <SupportedOS>W11, WT32, WT64, WT64_21H2, WTIOT64</SupportedOS>
+      <Description>This package provides a tool to update the firmware for the Samsung SSD drive in supported computer models using a supported operating system.</Description>
+      <DetailFileInformation>
+        <FileDetail>
+          <FileName>test.dll</FileName>
+          <Directory>&lt;ProgramFiles&gt;</Directory>
+          <Version>72.80.83.51</Version>
+          <OS>W11</OS>
+        </FileDetail>
+      </DetailFileInformation>
+    </UpdateInfo>
+    <UpdateInfo ColId="COL101261" ItemId="ob-326702-1">
+      <Id>sp151702</Id>
+      <Name>Intel Chipset Installation Utility</Name>
+      <Category>Driver - Chipset</Category>
+      <Version>10.1.19627.8423</Version>
+      <Vendor>Intel</Vendor>
+      <ReleaseType>Routine</ReleaseType>
+      <SSMCompliant>true</SSMCompliant>
+      <DPBCompliant>true</DPBCompliant>
+      <SilentInstall>HPUP.exe</SilentInstall>
+      <Url>ftp.hp.com/pub/softpaq/sp151501-152000/sp151702.exe</Url>
+      <ReleaseNotesUrl>ftp.hp.com/pub/softpaq/sp151501-152000/sp151702.html</ReleaseNotesUrl>
+      <CvaUrl>ftp.hp.com/pub/softpaq/sp151501-152000/sp151702.cva</CvaUrl>
+      <MD5>41f8d7e387b82baf28ae950e0b397c8d</MD5>
+      <SHA256>CF01155D6B0E2679DF71BD0EFD072C5ABFDA76B37CE7AE32683B69B06AC6CCF5</SHA256>
+      <Size>884688</Size>
+      <DateReleased>2024-03-07</DateReleased>
+      <SupportedLanguages>0001,0804,0404,0405,0406,0013,0009,0025,040B,000C,0007,0408,040D,040E,0021,0010,0011,0412,0026,0027,0014,0415,0416,0816,0419,000A,041D,041E,041F,041A,041B,0424,0C04,0402,0018,081A,None</SupportedLanguages>
+      <SupportedOS>W11, W11_21H2, W11_22H2, W11_23H2, W11_24H2, W11IOT_24H2, WT64_21H2, WT64_22H2, WTIOT64_1809, WTIOT64_21H2</SupportedOS>
+      <Description>This package provides the Intel Chipset Installation Utility. The utility confirms that all Windows INF files are installed and prevents issues that cause error symbols to be displayed in Device Manager.</Description>
+      <DetailFileInformation>
+        <FileDetail>
+          <FileName>CSVer.dll</FileName>
+          <Directory>&lt;WINSYSDISK&gt;\programdata\HP\Intel Chipset Driver\</Directory>
+          <Version>10.1.19627.8423</Version>
+          <OS>W11_26H2</OS>
+        </FileDetail>
+        <FileDetail>
+          <FileName>CSVer.dll</FileName>
+          <Directory>&lt;WINSYSDISK&gt;\programdata\HP\Intel Chipset Driver\</Directory>
+          <Version>10.1.19627.8423</Version>
+          <OS>W11_25H2</OS>
+        </FileDetail>
+        <FileDetail>
+          <FileName>CSVer.dll</FileName>
+          <Directory>&lt;WINSYSDISK&gt;\programdata\HP\Intel Chipset Driver\</Directory>
+          <Version>10.1.19627.8423</Version>
+          <OS>W11_24H2</OS>
+        </FileDetail>
+      </DetailFileInformation>
+    </UpdateInfo>
+    <UpdateInfo Supersedes="sp155599" ColId="COL45681" ItemId="ob-367197-1">
+      <Id>sp173624</Id>
+      <Name>HP Wireless Button Driver</Name>
+      <Category>Driver - Keyboard, Mouse and Input Devices</Category>
+      <Version>2.1.17.7</Version>
+      <Vendor>HP</Vendor>
+      <ReleaseType>Routine</ReleaseType>
+      <SSMCompliant>true</SSMCompliant>
+      <DPBCompliant>true</DPBCompliant>
+      <SilentInstall>HPUP.exe</SilentInstall>
+      <Url>ftp.hp.com/pub/softpaq/sp173501-174000/sp173624.exe</Url>
+      <ReleaseNotesUrl>ftp.hp.com/pub/softpaq/sp173501-174000/sp173624.html</ReleaseNotesUrl>
+      <CvaUrl>ftp.hp.com/pub/softpaq/sp173501-174000/sp173624.cva</CvaUrl>
+      <MD5>0C1A63517396AC727CCC0891F4DF16BE</MD5>
+      <SHA256>7F14DDFCA9AD36FAA5709E201F5696764DF94AB7BBA428247154148BE9076B11</SHA256>
+      <Size>816096</Size>
+      <DateReleased>2026-06-26</DateReleased>
+      <SupportedLanguages>0001,0804,0404,0405,0406,0013,0009,0025,040B,000C,0007,0408,040D,040E,0021,0010,0011,0412,0026,0027,0014,0415,0416,0816,0419,000A,041D,041E,041F,041A,041B,0424,0C04,0402,0018,081A,None</SupportedLanguages>
+      <SupportedOS>W11, W11_21H2, W11_22H2, W11_23H2, W11_24H2, W11_25H2, WT64_2004, WT64_2009, WT64_21H1, WT64_21H2, WT64_22H2, WTIOT64_1809</SupportedOS>
+      <Description>This package provides the driver for the HP Wireless Button on supported models running a supported operating system. HP Wireless Button allows the physical (hardware) wireless radio button on the system to enable and disable the wireless connection on the system.</Description>
+      <DetailFileInformation>
+        <FileDetail>
+          <FileName>WirelessButtonDriver64.sys</FileName>
+          <Directory>&lt;WINSYSDIR&gt;\DRIVERS\</Directory>
+          <Version>2.1.17.7</Version>
+          <OS>W11_21H2</OS>
+        </FileDetail>
+        <FileDetail>
+          <FileName>WirelessButtonDriver64.sys</FileName>
+          <Directory>&lt;WINSYSDIR&gt;\DRIVERS\</Directory>
+          <Version>2.1.17.7</Version>
+          <OS>W11_22H2</OS>
+        </FileDetail>
+        <FileDetail>
+          <FileName>WirelessButtonDriver64.sys</FileName>
+          <Directory>&lt;WINSYSDIR&gt;\DRIVERS\</Directory>
+          <Version>2.1.17.7</Version>
+          <OS>W11_23H2</OS>
+        </FileDetail>
+      </DetailFileInformation>
+    </UpdateInfo>
+    <UpdateInfo Supersedes="sp174030" ColId="COL115321" ItemId="ob-369523-1">
+      <Id>sp174429</Id>
+      <Name>Intel Video Drivers and Control Panel</Name>
+      <Category>Driver - Graphics</Category>
+      <Version>32.0.101.7088</Version>
+      <Vendor>Intel</Vendor>
+      <ReleaseType>Routine</ReleaseType>
+      <SSMCompliant>true</SSMCompliant>
+      <DPBCompliant>true</DPBCompliant>
+      <SilentInstall>HPUP.exe</SilentInstall>
+      <Url>ftp.hp.com/pub/softpaq/sp174001-174500/sp174429.exe</Url>
+      <ReleaseNotesUrl>ftp.hp.com/pub/softpaq/sp174001-174500/sp174429.html</ReleaseNotesUrl>
+      <CvaUrl>ftp.hp.com/pub/softpaq/sp174001-174500/sp174429.cva</CvaUrl>
+      <MD5>3E681460F36B9637AF8F18B130F71A91</MD5>
+      <SHA256>62AEC8500C10683B18A0A18BFADBC90F801A0206E2311C6E660F145701990098</SHA256>
+      <Size>699696048</Size>
+      <DateReleased>2026-08-21</DateReleased>
+      <SupportedLanguages>0001,0804,0404,0405,0406,0013,0009,0025,040B,000C,0007,0408,040D,040E,0021,0010,0011,0412,0026,0027,0014,0415,0416,0816,0419,000A,041D,041E,041F,041A,041B,0424,0C04,0402,0018,081A,None</SupportedLanguages>
+      <SupportedOS>W11, W11_23H2, W11_24H2, W11_25H2</SupportedOS>
+      <Description>This package provides the Intel video drivers, control panel, and display audio driver for supported computer models running a supported operating system.</Description>
+      <ContentTypes>Uwp</ContentTypes>
+      <DetailFileInformation>
+        <FileDetail>
+          <FileName>igdkmdn64.sys</FileName>
+          <Directory>&lt;WINSYSDIR&gt;\DriverStore\FileRepository\iigd_dch.inf_amd64_8f45d7765bed783c\</Directory>
+          <Version>32.0.101.7088</Version>
+          <OS>W11_23H2</OS>
+        </FileDetail>
+        <FileDetail>
+          <FileName>igdkmdn64.sys</FileName>
+          <Directory>&lt;WINSYSDIR&gt;\DriverStore\FileRepository\iigd_dch.inf_amd64_8f45d7765bed783c\</Directory>
+          <Version>32.0.101.7088</Version>
+          <OS>W11_24H2</OS>
+        </FileDetail>
+        <FileDetail>
+          <FileName>igdkmdn64.sys</FileName>
+          <Directory>&lt;WINSYSDIR&gt;\DriverStore\FileRepository\iigd_dch.inf_amd64_8f45d7765bed783c\</Directory>
+          <Version>32.0.101.7088</Version>
+          <OS>W11_25H2</OS>
+        </FileDetail>
+      </DetailFileInformation>
+    </UpdateInfo>
+    <UpdateInfo Supersedes="sp174021" ColId="COL110274" ItemId="ob-370880-1">
+      <Id>sp175535</Id>
+      <Name>HP BIOS and System Firmware (T37/T39/T76)</Name>
+      <Category>BIOS - System Firmware</Category>
+      <Version>01.26.01</Version>
+      <Vendor>HP</Vendor>
+      <ReleaseType>Routine</ReleaseType>
+      <SSMCompliant>true</SSMCompliant>
+      <DPBCompliant>false</DPBCompliant>
+      <SilentInstall>"HpFirmwareUpdRec.exe" -r -b -s</SilentInstall>
+      <Url>ftp.hp.com/pub/softpaq/sp175501-176000/sp175535.exe</Url>
+      <ReleaseNotesUrl>ftp.hp.com/pub/softpaq/sp175501-176000/sp175535.html</ReleaseNotesUrl>
+      <CvaUrl>ftp.hp.com/pub/softpaq/sp175501-176000/sp175535.cva</CvaUrl>
+      <MD5>89229AB29F3B63BF5465FDA2711202F7</MD5>
+      <SHA256>CE15A2C4A6CE398007268F57C8806B2E107CB068B50B74BC36367B80F77D6284</SHA256>
+      <Size>66642056</Size>
+      <DateReleased>2026-11-21</DateReleased>
+      <SupportedLanguages>0001,0804,0404,0405,0406,0013,0009,0025,040B,000C,0007,0408,040D,040E,0021,0010,0011,0412,0026,0027,0014,0415,0416,0816,0419,000A,041D,041E,041F,041A,041B,0424,0C04,0402,0018,081A,None</SupportedLanguages>
+      <SupportedOS>W11, WT64</SupportedOS>
+      <Description>This package creates files that contain an image of the System BIOS (ROM) for the supported computer models with a T37, T39, or T76 family ROM.</Description>
+      <DetailFileInformation>
+        <BiosDetail>
+          <BinFile>T76_01260100.bin</BinFile>
+          <BiosFamily>T76</BiosFamily>
+          <BiosVersion>01.26.01</BiosVersion>
+          <BiosDate>11/16/2026</BiosDate>
+        </BiosDetail>
+        <BiosDetail>
+          <BinFile>T37_01260100.bin</BinFile>
+          <BiosFamily>T37</BiosFamily>
+          <BiosVersion>01.26.01</BiosVersion>
+          <BiosDate>11/16/2026</BiosDate>
+        </BiosDetail>
+        <BiosDetail>
+          <BinFile>T39_01260100.bin</BinFile>
+          <BiosFamily>T39</BiosFamily>
+          <BiosVersion>01.26.01</BiosVersion>
+          <BiosDate>11/16/2026</BiosDate>
+        </BiosDetail>
+      </DetailFileInformation>
+    </UpdateInfo>
+  </Solutions>
+  <Solutions-Superseded>
+    <UpdateInfo Supersedes="sp156568" ColId="COL93946" ItemId="ob-351991-1">
+      <Id>sp162943</Id>
+      <Name>HP Sure Recover agent package for softpaq distribution</Name>
+      <Category>Software - Security</Category>
+      <Version>hpcpr.2.22.3</Version>
+      <Vendor>HP</Vendor>
+      <ReleaseType>Routine</ReleaseType>
+      <SSMCompliant>false</SSMCompliant>
+      <DPBCompliant>false</DPBCompliant>
+      <SilentInstall>hpcpr-2.22.3.111439.exe</SilentInstall>
+      <Url>ftp.hp.com/pub/softpaq/sp162501-163000/hpcpr-2.22.3.111439.zip</Url>
+      <ReleaseNotesUrl>ftp.hp.com/pub/softpaq/sp162501-163000/sp162943.html</ReleaseNotesUrl>
+      <CvaUrl>None</CvaUrl>
+      <MD5>300DEEC123DF28479D54152BB960D04B</MD5>
+      <SHA256>C017DD73E1925C047A3F61CF211081EEA5B2C71B3AB584D42BDD1ECE297C63DB</SHA256>
+      <Size>796945814</Size>
+      <DateReleased>2025-09-03</DateReleased>
+      <SupportedLanguages>0001,0804,0404,0405,0406,0013,0009,0025,040B,000C,0007,0408,040D,040E,0021,0010,0011,0412,0026,0027,0014,0415,0416,0816,0419,000A,041D,041E,041F,041A,041B,0424,0C04,0402,0018,081A,None</SupportedLanguages>
+      <SupportedOS>W11, WT64</SupportedOS>
+      <Description>This package provides the HP Sure Recover agent package for customers to deploy the recovery agent on private servers.</Description>
+    </UpdateInfo>
+  </Solutions-Superseded>
+</ImagePal>

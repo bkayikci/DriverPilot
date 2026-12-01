@@ -1,0 +1,957 @@
+{
+ "OperatingSystems": [
+  {
+   "Name": "Windows 10 (TH1), 32-bit",
+   "DsaId": "windows-10-th1-32",
+   "CanMatch": true,
+   "Version": "10.0",
+   "BuildMax": 10585,
+   "Is64Bit": false,
+   "IsServer": false
+  },
+  {
+   "Name": "Windows 10 (TH2), 32-bit",
+   "DsaId": "windows-10-th2-32",
+   "CanMatch": true,
+   "Version": "10.0",
+   "BuildMin": 10586,
+   "BuildMax": 14392,
+   "Is64Bit": false,
+   "IsServer": false
+  },
+  {
+   "Name": "Windows 10 (RS1), 32-bit",
+   "DsaId": "windows-10-rs1-32",
+   "CanMatch": true,
+   "Version": "10.0",
+   "BuildMin": 14393,
+   "BuildMax": 15062,
+   "Is64Bit": false,
+   "IsServer": false
+  },
+  {
+   "Name": "Windows 10 (RS2), 32-bit",
+   "DsaId": "windows-10-rs2-32",
+   "CanMatch": true,
+   "Version": "10.0",
+   "BuildMin": 15063,
+   "BuildMax": 16298,
+   "Is64Bit": false,
+   "IsServer": false
+  },
+  {
+   "Name": "Windows 10 (RS3), 32-bit",
+   "DsaId": "windows-10-rs3-32",
+   "CanMatch": true,
+   "Version": "10.0",
+   "BuildMin": 16299,
+   "BuildMax": 17133,
+   "Is64Bit": false,
+   "IsServer": false
+  },
+  {
+   "Name": "Windows 10 (RS4), 32-bit",
+   "DsaId": "windows-10-rs4-32",
+   "CanMatch": true,
+   "Version": "10.0",
+   "BuildMin": 17134,
+   "BuildMax": 17762,
+   "Is64Bit": false,
+   "IsServer": false
+  },
+  {
+   "Name": "Windows 10 (RS5), 32-bit",
+   "DsaId": "windows-10-rs5-32",
+   "CanMatch": true,
+   "Version": "10.0",
+   "BuildMin": 17763,
+   "BuildMax": 18361,
+   "Is64Bit": false,
+   "IsServer": false
+  },
+  {
+   "Name": "Windows 10 (19H1), 32-bit",
+   "DsaId": "windows-10-19h1-32",
+   "CanMatch": true,
+   "Version": "10.0",
+   "BuildMin": 18362,
+   "BuildMax": 18362,
+   "Is64Bit": false,
+   "IsServer": false
+  },
+  {
+   "Name": "Windows 10 (19H2), 32-bit",
+   "DsaId": "windows-10-19h2-32",
+   "CanMatch": true,
+   "Version": "10.0",
+   "BuildMin": 18363,
+   "BuildMax": 19040,
+   "Is64Bit": false,
+   "IsServer": false
+  },
+  {
+   "Name": "Windows 10 (20H1), 32-bit",
+   "DsaId": "windows-10-20h1-32",
+   "CanMatch": true,
+   "Version": "10.0",
+   "BuildMin": 19041,
+   "BuildMax": 19041,
+   "Is64Bit": false,
+   "IsServer": false
+  },
+  {
+   "Name": "Windows 10 (20H2), 32-bit",
+   "DsaId": "windows-10-20h2-32",
+   "CanMatch": true,
+   "Version": "10.0",
+   "BuildMin": 19042,
+   "BuildMax": 19042,
+   "Is64Bit": false,
+   "IsServer": false
+  },
+  {
+   "Name": "Windows 10 (21H1), 32-bit",
+   "DsaId": "windows-10-21h1-32",
+   "CanMatch": true,
+   "Version": "10.0",
+   "BuildMin": 19043,
+   "BuildMax": 19043,
+   "Is64Bit": false,
+   "IsServer": false
+  },
+  {
+   "Name": "Windows 10 (21H2), 32-bit",
+   "DsaId": "windows-10-21h2-32",
+   "CanMatch": true,
+   "Version": "10.0",
+   "BuildMin": 19044,
+   "BuildMax": 19044,
+   "Is64Bit": false,
+   "IsServer": false
+  },
+  {
+   "Name": "Windows 10 (22H2), 32-bit",
+   "DsaId": "windows-10-22h2-32",
+   "CanMatch": true,
+   "Version": "10.0",
+   "BuildMin": 19045,
+   "BuildMax": 21999,
+   "Is64Bit": false,
+   "IsServer": false
+  },
+  {
+   "Name": "Windows 10 (TH1), 64-bit",
+   "DsaId": "windows-10-th1-64",
+   "CanMatch": true,
+   "Version": "10.0",
+   "BuildMax": 10585,
+   "Is64Bit": true,
+   "IsServer": false
+  },
+  {
+   "Name": "Windows 10 (TH2), 64-bit",
+   "DsaId": "windows-10-th2-64",
+   "CanMatch": true,
+   "Version": "10.0",
+   "BuildMin": 10586,
+   "BuildMax": 14392,
+   "Is64Bit": true,
+   "IsServer": false
+  },
+  {
+   "Name": "Windows 10 (RS1), 64-bit",
+   "DsaId": "windows-10-rs1-64",
+   "CanMatch": true,
+   "Version": "10.0",
+   "BuildMin": 14393,
+   "BuildMax": 15062,
+   "Is64Bit": true,
+   "IsServer": false
+  },
+  {
+   "Name": "Windows 10 (RS2), 64-bit",
+   "DsaId": "windows-10-rs2-64",
+   "CanMatch": true,
+   "Version": "10.0",
+   "BuildMin": 15063,
+   "BuildMax": 16298,
+   "Is64Bit": true,
+   "IsServer": false
+  },
+  {
+   "Name": "Windows 10 (RS3), 64-bit",
+   "DsaId": "windows-10-rs3-64",
+   "CanMatch": true,
+   "Version": "10.0",
+   "BuildMin": 16299,
+   "BuildMax": 17133,
+   "Is64Bit": true,
+   "IsServer": false
+  },
+  {
+   "Name": "Windows 10 (RS4), 64-bit",
+   "DsaId": "windows-10-rs4-64",
+   "CanMatch": true,
+   "Version": "10.0",
+   "BuildMin": 17134,
+   "BuildMax": 17762,
+   "Is64Bit": true,
+   "IsServer": false
+  },
+  {
+   "Name": "Windows 10 (RS5), 64-bit",
+   "DsaId": "windows-10-rs5-64",
+   "CanMatch": true,
+   "Version": "10.0",
+   "BuildMin": 17763,
+   "BuildMax": 18361,
+   "Is64Bit": true,
+   "IsServer": false
+  },
+  {
+   "Name": "Windows 10 (19H1), 64-bit",
+   "DsaId": "windows-10-19h1-64",
+   "CanMatch": true,
+   "Version": "10.0",
+   "BuildMin": 18362,
+   "BuildMax": 18362,
+   "Is64Bit": true,
+   "IsServer": false
+  },
+  {
+   "Name": "Windows 10 (19H2), 64-bit",
+   "DsaId": "windows-10-19h2-64",
+   "CanMatch": true,
+   "Version": "10.0",
+   "BuildMin": 18363,
+   "BuildMax": 19040,
+   "Is64Bit": true,
+   "IsServer": false
+  },
+  {
+   "Name": "Windows 10 (20H1), 64-bit",
+   "DsaId": "windows-10-20h1-64",
+   "CanMatch": true,
+   "Version": "10.0",
+   "BuildMin": 19041,
+   "BuildMax": 19041,
+   "Is64Bit": true,
+   "IsServer": false
+  },
+  {
+   "Name": "Windows 10 (20H2), 64-bit",
+   "DsaId": "windows-10-20h2-64",
+   "CanMatch": true,
+   "Version": "10.0",
+   "BuildMin": 19042,
+   "BuildMax": 19042,
+   "Is64Bit": true,
+   "IsServer": false
+  },
+  {
+   "Name": "Windows 10 (21H1), 64-bit",
+   "DsaId": "windows-10-21h1-64",
+   "CanMatch": true,
+   "Version": "10.0",
+   "BuildMin": 19043,
+   "BuildMax": 19043,
+   "Is64Bit": true,
+   "IsServer": false
+  },
+  {
+   "Name": "Windows 10 (21H2), 64-bit",
+   "DsaId": "windows-10-21h2-64",
+   "CanMatch": true,
+   "Version": "10.0",
+   "BuildMin": 19044,
+   "BuildMax": 19044,
+   "Is64Bit": true,
+   "IsServer": false
+  },
+  {
+   "Name": "Windows 10 (22H2), 64-bit",
+   "DsaId": "windows-10-22h2-64",
+   "CanMatch": true,
+   "Version": "10.0",
+   "BuildMin": 19045,
+   "BuildMax": 21999,
+   "Is64Bit": true,
+   "IsServer": false
+  },
+  {
+   "Name": "Windows 10 (TH1)",
+   "DsaId": "windows-10-th1",
+   "IntelId": "etm-ecec16901adb4ea6880d7b0997559172",
+   "ExcludedBy": [
+    "windows-10-th1-32",
+    "windows-10-th1-64"
+   ],
+   "ExpandsTo": [
+    "windows-10-th1-32",
+    "windows-10-th1-64"
+   ]
+  },
+  {
+   "Name": "Windows 10 (TH2)",
+   "DsaId": "windows-10-th2",
+   "IntelId": "etm-eed9d99ab35644ada0676c0955771e3d",
+   "ExcludedBy": [
+    "windows-10-th2-32",
+    "windows-10-th2-64"
+   ],
+   "ExpandsTo": [
+    "windows-10-th2-32",
+    "windows-10-th2-64"
+   ]
+  },
+  {
+   "Name": "Windows 10 (RS1)",
+   "DsaId": "windows-10-rs1",
+   "IntelId": "etm-9be0b3436d974cf2852b1ecf0e363ff7",
+   "ExcludedBy": [
+    "windows-10-rs1-32",
+    "windows-10-rs1-64"
+   ],
+   "ExpandsTo": [
+    "windows-10-rs1-32",
+    "windows-10-rs1-64"
+   ]
+  },
+  {
+   "Name": "Windows 10 (RS2)",
+   "DsaId": "windows-10-rs2",
+   "IntelId": "etm-9e1230d0bce34b50a184c4ab1e29eaab",
+   "ExcludedBy": [
+    "windows-10-rs2-32",
+    "windows-10-rs2-64"
+   ],
+   "ExpandsTo": [
+    "windows-10-rs2-32",
+    "windows-10-rs2-64"
+   ]
+  },
+  {
+   "Name": "Windows 10 (RS3)",
+   "DsaId": "windows-10-rs3",
+   "IntelId": "etm-4a0f49ba3a53448393eac70675151384",
+   "ExcludedBy": [
+    "windows-10-rs3-32",
+    "windows-10-rs3-64"
+   ],
+   "ExpandsTo": [
+    "windows-10-rs3-32",
+    "windows-10-rs3-64"
+   ]
+  },
+  {
+   "Name": "Windows 10 (RS4)",
+   "DsaId": "windows-10-rs4",
+   "IntelId": "etm-885a7c40320744c3b21932f6b7813365",
+   "ExcludedBy": [
+    "windows-10-rs4-32",
+    "windows-10-rs4-64"
+   ],
+   "ExpandsTo": [
+    "windows-10-rs4-32",
+    "windows-10-rs4-64"
+   ]
+  },
+  {
+   "Name": "Windows 10 (RS5)",
+   "DsaId": "windows-10-rs5",
+   "IntelId": "etm-5eeac4ceab8a4f2aa64b825ab3f0a461",
+   "ExcludedBy": [
+    "windows-10-rs5-32",
+    "windows-10-rs5-64"
+   ],
+   "ExpandsTo": [
+    "windows-10-rs5-32",
+    "windows-10-rs5-64"
+   ]
+  },
+  {
+   "Name": "Windows 10 (19H1)",
+   "DsaId": "windows-10-19h1",
+   "IntelId": "etm-9f8f421f2d024986af9cc4d550e6d5ca",
+   "ExcludedBy": [
+    "windows-10-19h1-32",
+    "windows-10-19h1-64"
+   ],
+   "ExpandsTo": [
+    "windows-10-19h1-32",
+    "windows-10-19h1-64"
+   ]
+  },
+  {
+   "Name": "Windows 10 (19H2)",
+   "DsaId": "windows-10-19h2",
+   "IntelId": "etm-ae1f73803c47468b919ccf2ecd07690b",
+   "ExcludedBy": [
+    "windows-10-19h2-32",
+    "windows-10-19h2-64"
+   ],
+   "ExpandsTo": [
+    "windows-10-19h2-32",
+    "windows-10-19h2-64"
+   ]
+  },
+  {
+   "Name": "Windows 10 (20H1)",
+   "DsaId": "windows-10-20h1",
+   "IntelId": "etm-76dca5dd0054476ba11590c2a5d673d1",
+   "ExcludedBy": [
+    "windows-10-20h1-32",
+    "windows-10-20h1-64"
+   ],
+   "ExpandsTo": [
+    "windows-10-20h1-32",
+    "windows-10-20h1-64"
+   ]
+  },
+  {
+   "Name": "Windows 10 (20H2)",
+   "DsaId": "windows-10-20h2",
+   "IntelId": "etm-c232374ca3cf42509d09d0bf494fddfb",
+   "ExcludedBy": [
+    "windows-10-20h2-32",
+    "windows-10-20h2-64"
+   ],
+   "ExpandsTo": [
+    "windows-10-20h2-32",
+    "windows-10-20h2-64"
+   ]
+  },
+  {
+   "Name": "Windows 10 (21H1)",
+   "DsaId": "windows-10-21h1",
+   "IntelId": "etm-fa93776ecaf541b49f5e2e17594a27d6",
+   "ExcludedBy": [
+    "windows-10-21h1-32",
+    "windows-10-21h1-64"
+   ],
+   "ExpandsTo": [
+    "windows-10-21h1-32",
+    "windows-10-21h1-64"
+   ]
+  },
+  {
+   "Name": "Windows 10 (21H2)",
+   "DsaId": "windows-10-21h2",
+   "IntelId": "etm-67654631e2af4c56aae018aa50daf3c4",
+   "ExcludedBy": [
+    "windows-10-21h2-32",
+    "windows-10-21h2-64"
+   ],
+   "ExpandsTo": [
+    "windows-10-21h2-32",
+    "windows-10-21h2-64"
+   ]
+  },
+  {
+   "Name": "Windows 10 (22H2)",
+   "DsaId": "windows-10-22h2",
+   "IntelId": "etm-d5c680625dfd4d1b8ad87801438da3fd",
+   "ExcludedBy": [
+    "windows-10-22h2-32",
+    "windows-10-22h2-64"
+   ],
+   "ExpandsTo": [
+    "windows-10-22h2-32",
+    "windows-10-22h2-64"
+   ]
+  },
+  {
+   "Name": "Windows 10, 32-bit",
+   "DsaId": "windows-10-32",
+   "IntelId": "etm-a95371d17556443d990f102d19bcba04",
+   "EpmId": "88001",
+   "ExcludedBy": [
+    "windows-10-th1-32",
+    "windows-10-th2-32",
+    "windows-10-rs1-32",
+    "windows-10-rs2-32",
+    "windows-10-rs3-32",
+    "windows-10-rs4-32",
+    "windows-10-rs5-32",
+    "windows-10-19h1-32",
+    "windows-10-19h2-32",
+    "windows-10-20h1-32",
+    "windows-10-20h2-32",
+    "windows-10-21h1-32",
+    "windows-10-21h2-32",
+    "windows-10-22h2-32"
+   ],
+   "ExpandsWith": [
+    [
+     "windows-10-th1",
+     "windows-10-th1-32"
+    ],
+    [
+     "windows-10-th2",
+     "windows-10-th2-32"
+    ],
+    [
+     "windows-10-rs1",
+     "windows-10-rs1-32"
+    ],
+    [
+     "windows-10-rs2",
+     "windows-10-rs2-32"
+    ],
+    [
+     "windows-10-rs3",
+     "windows-10-rs3-32"
+    ],
+    [
+     "windows-10-rs4",
+     "windows-10-rs4-32"
+    ],
+    [
+     "windows-10-rs5",
+     "windows-10-rs5-32"
+    ],
+    [
+     "windows-10-19h1",
+     "windows-10-19h1-32"
+    ],
+    [
+     "windows-10-19h2",
+     "windows-10-19h2-32"
+    ],
+    [
+     "windows-10-20h1",
+     "windows-10-20h1-32"
+    ],
+    [
+     "windows-10-20h2",
+     "windows-10-20h2-32"
+    ],
+    [
+     "windows-10-21h1",
+     "windows-10-21h1-32"
+    ],
+    [
+     "windows-10-21h2",
+     "windows-10-21h2-32"
+    ],
+    [
+     "windows-10-22h2",
+     "windows-10-22h2-32"
+    ]
+   ],
+   "ExpandsTo": [
+    "windows-10-th1-32",
+    "windows-10-th2-32",
+    "windows-10-rs1-32",
+    "windows-10-rs2-32",
+    "windows-10-rs3-32",
+    "windows-10-rs4-32",
+    "windows-10-rs5-32",
+    "windows-10-19h1-32",
+    "windows-10-19h2-32",
+    "windows-10-20h1-32",
+    "windows-10-20h2-32",
+    "windows-10-21h1-32",
+    "windows-10-21h2-32",
+    "windows-10-22h2-32"
+   ]
+  },
+  {
+   "Name": "Windows 10, 64-bit",
+   "DsaId": "windows-10-64",
+   "IntelId": "etm-b2f6aa7235674405a3e720ef6fc4f129",
+   "EpmId": "88002",
+   "ExcludedBy": [
+    "windows-10-th1-64",
+    "windows-10-th2-64",
+    "windows-10-rs1-64",
+    "windows-10-rs2-64",
+    "windows-10-rs3-64",
+    "windows-10-rs4-64",
+    "windows-10-rs5-64",
+    "windows-10-19h1-64",
+    "windows-10-19h2-64",
+    "windows-10-20h1-64",
+    "windows-10-20h2-64",
+    "windows-10-21h1-64",
+    "windows-10-21h2-64",
+    "windows-10-22h2-64"
+   ],
+   "ExpandsWith": [
+    [
+     "windows-10-th1",
+     "windows-10-th1-64"
+    ],
+    [
+     "windows-10-th2",
+     "windows-10-th2-64"
+    ],
+    [
+     "windows-10-rs1",
+     "windows-10-rs1-64"
+    ],
+    [
+     "windows-10-rs2",
+     "windows-10-rs2-64"
+    ],
+    [
+     "windows-10-rs3",
+     "windows-10-rs3-64"
+    ],
+    [
+     "windows-10-rs4",
+     "windows-10-rs4-64"
+    ],
+    [
+     "windows-10-rs5",
+     "windows-10-rs5-64"
+    ],
+    [
+     "windows-10-19h1",
+     "windows-10-19h1-64"
+    ],
+    [
+     "windows-10-19h2",
+     "windows-10-19h2-64"
+    ],
+    [
+     "windows-10-20h1",
+     "windows-10-20h1-64"
+    ],
+    [
+     "windows-10-20h2",
+     "windows-10-20h2-64"
+    ],
+    [
+     "windows-10-21h1",
+     "windows-10-21h1-64"
+    ],
+    [
+     "windows-10-21h2",
+     "windows-10-21h2-64"
+    ],
+    [
+     "windows-10-22h2",
+     "windows-10-22h2-64"
+    ]
+   ],
+   "ExpandsTo": [
+    "windows-10-th1-64",
+    "windows-10-th2-64",
+    "windows-10-rs1-64",
+    "windows-10-rs2-64",
+    "windows-10-rs3-64",
+    "windows-10-rs4-64",
+    "windows-10-rs5-64",
+    "windows-10-19h1-64",
+    "windows-10-19h2-64",
+    "windows-10-20h1-64",
+    "windows-10-20h2-64",
+    "windows-10-21h1-64",
+    "windows-10-21h2-64",
+    "windows-10-22h2-64"
+   ]
+  },
+  {
+   "Name": "Windows 10",
+   "DsaId": "windows-10",
+   "IntelId": "etm-1ef25e59d5e24dc2a50c8a60856dc1c7",
+   "EpmId": "96534",
+   "ExcludedBy": [
+    "windows-10-32",
+    "windows-10-64",
+    "windows-10-th1",
+    "windows-10-th2",
+    "windows-10-rs1",
+    "windows-10-rs2",
+    "windows-10-rs3",
+    "windows-10-rs4",
+    "windows-10-rs5",
+    "windows-10-19h1",
+    "windows-10-19h2",
+    "windows-10-20h1",
+    "windows-10-20h2",
+    "windows-10-21h1",
+    "windows-10-21h2",
+    "windows-10-22h2",
+    "windows-10-th1-32",
+    "windows-10-th2-32",
+    "windows-10-rs1-32",
+    "windows-10-rs2-32",
+    "windows-10-rs3-32",
+    "windows-10-rs4-32",
+    "windows-10-rs5-32",
+    "windows-10-19h1-32",
+    "windows-10-19h2-32",
+    "windows-10-20h1-32",
+    "windows-10-20h2-32",
+    "windows-10-21h1-32",
+    "windows-10-21h2-32",
+    "windows-10-22h2-32",
+    "windows-10-th1-64",
+    "windows-10-th2-64",
+    "windows-10-rs1-64",
+    "windows-10-rs2-64",
+    "windows-10-rs3-64",
+    "windows-10-rs4-64",
+    "windows-10-rs5-64",
+    "windows-10-19h1-64",
+    "windows-10-19h2-64",
+    "windows-10-20h1-64",
+    "windows-10-20h2-64",
+    "windows-10-21h1-64",
+    "windows-10-21h2-64",
+    "windows-10-22h2-64"
+   ],
+   "ExpandsTo": [
+    "windows-10-32",
+    "windows-10-64"
+   ]
+  },
+  {
+   "Name": "Windows 10 Family",
+   "DsaId": "windows-10-family",
+   "IntelId": "etm-55fc4d75e8ff4846b22c55eb65ad9df5",
+   "EpmId": "88003",
+   "ExcludedBy": [
+    "windows-10",
+    "windows-10-th1",
+    "windows-10-th2",
+    "windows-10-rs1",
+    "windows-10-rs2",
+    "windows-10-rs3",
+    "windows-10-rs4",
+    "windows-10-rs5",
+    "windows-10-19h1",
+    "windows-10-19h2",
+    "windows-10-20h1",
+    "windows-10-20h2",
+    "windows-10-21h1",
+    "windows-10-21h2",
+    "windows-10-22h2",
+    "windows-10-th1-32",
+    "windows-10-th2-32",
+    "windows-10-rs1-32",
+    "windows-10-rs2-32",
+    "windows-10-rs3-32",
+    "windows-10-rs4-32",
+    "windows-10-rs5-32",
+    "windows-10-19h1-32",
+    "windows-10-19h2-32",
+    "windows-10-20h1-32",
+    "windows-10-20h2-32",
+    "windows-10-21h1-32",
+    "windows-10-21h2-32",
+    "windows-10-22h2-32",
+    "windows-10-th1-64",
+    "windows-10-th2-64",
+    "windows-10-rs1-64",
+    "windows-10-rs2-64",
+    "windows-10-rs3-64",
+    "windows-10-rs4-64",
+    "windows-10-rs5-64",
+    "windows-10-19h1-64",
+    "windows-10-19h2-64",
+    "windows-10-20h1-64",
+    "windows-10-20h2-64",
+    "windows-10-21h1-64",
+    "windows-10-21h2-64",
+    "windows-10-22h2-64",
+    "windows-10-32",
+    "windows-10-64"
+   ],
+   "ExpandsTo": [
+    "windows-10"
+   ]
+  },
+  {
+   "Name": "Windows 11 (21H2), 64-bit",
+   "DsaId": "windows-11-21h2-64",
+   "CanMatch": true,
+   "Version": "10.0",
+   "BuildMin": 22000,
+   "BuildMax": 22620,
+   "Is64Bit": true,
+   "IsServer": false
+  },
+  {
+   "Name": "Windows 11 (22H2), 64-bit",
+   "DsaId": "windows-11-22h2-64",
+   "CanMatch": true,
+   "Version": "10.0",
+   "BuildMin": 22621,
+   "BuildMax": 22630,
+   "Is64Bit": true,
+   "IsServer": false
+  },
+  {
+   "Name": "Windows 11 (23H2), 64-bit",
+   "DsaId": "windows-11-23h2-64",
+   "CanMatch": true,
+   "Version": "10.0",
+   "BuildMin": 22631,
+   "BuildMax": 26099,
+   "Is64Bit": true,
+   "IsServer": false
+  },
+  {
+   "Name": "Windows 11 (24H2), 64-bit",
+   "DsaId": "windows-11-24h2-64",
+   "CanMatch": true,
+   "Version": "10.0",
+   "BuildMin": 26100,
+   "BuildMax": 26199,
+   "Is64Bit": true,
+   "IsServer": false
+  },
+  {
+   "Name": "Windows 11 (25H2), 64-bit",
+   "DsaId": "windows-11-25h2-64",
+   "CanMatch": true,
+   "Version": "10.0",
+   "BuildMin": 26200,
+   "Is64Bit": true,
+   "IsServer": false
+  },
+  {
+   "Name": "Windows 11 (21H2)",
+   "DsaId": "windows-11-21h2",
+   "IntelId": "etm-4276e7a45b324dcfb9374b5acb3ce1cb",
+   "ExcludedBy": [
+    "windows-11-21h2-64"
+   ],
+   "ExpandsTo": [
+    "windows-11-21h2-64"
+   ]
+  },
+  {
+   "Name": "Windows 11 (22H2)",
+   "DsaId": "windows-11-22h2",
+   "IntelId": "etm-398bd51b1b504b088a3f44d32d0065da",
+   "ExcludedBy": [
+    "windows-11-22h2-64"
+   ],
+   "ExpandsTo": [
+    "windows-11-22h2-64"
+   ]
+  },
+  {
+   "Name": "Windows 11 (23H2)",
+   "DsaId": "windows-11-23h2",
+   "IntelId": "etm-17e9461fa88f44039c22e940c823e2cf",
+   "ExcludedBy": [
+    "windows-11-23h2-64"
+   ],
+   "ExpandsTo": [
+    "windows-11-23h2-64"
+   ]
+  },
+  {
+   "Name": "Windows 11 (24H2)",
+   "DsaId": "windows-11-24h2",
+   "IntelId": "etm-a6dbd2297aab42df90a4a4ca4504a280",
+   "ExcludedBy": [
+    "windows-11-24h2-64"
+   ],
+   "ExpandsTo": [
+    "windows-11-24h2-64"
+   ]
+  },
+  {
+   "Name": "Windows 11 (25H2)",
+   "DsaId": "windows-11-25h2",
+   "IntelId": "etm-e483b52f-dcb7-4f9f-8bc6-c11502314a80",
+   "ExcludedBy": [
+    "windows-11-25h2-64"
+   ],
+   "ExpandsTo": [
+    "windows-11-25h2-64"
+   ]
+  },
+  {
+   "Name": "Windows 11, 64-bit",
+   "DsaId": "windows-11-64",
+   "ExcludedBy": [
+    "windows-11-21h2-64",
+    "windows-11-22h2-64",
+    "windows-11-23h2-64",
+    "windows-11-24h2-64",
+    "windows-11-25h2-64"
+   ],
+   "ExpandsWith": [
+    [
+     "windows-11-21h2",
+     "windows-11-21h2-64"
+    ],
+    [
+     "windows-11-22h2",
+     "windows-11-22h2-64"
+    ],
+    [
+     "windows-11-23h2",
+     "windows-11-23h2-64"
+    ],
+    [
+     "windows-11-24h2",
+     "windows-11-24h2-64"
+    ],
+    [
+     "windows-11-25h2",
+     "windows-11-25h2-64"
+    ]
+   ],
+   "ExpandsTo": [
+    "windows-11-21h2-64",
+    "windows-11-22h2-64",
+    "windows-11-23h2-64",
+    "windows-11-24h2-64",
+    "windows-11-25h2-64"
+   ]
+  },
+  {
+   "Name": "Windows 11",
+   "DsaId": "windows-11",
+   "IntelId": "etm-8a9f8f25c1ee4eacb88f1944e00a31bc",
+   "EpmId": "218611",
+   "ExcludedBy": [
+    "windows-11-64",
+    "windows-11-21h2",
+    "windows-11-22h2",
+    "windows-11-23h2",
+    "windows-11-24h2",
+    "windows-11-25h2",
+    "windows-11-21h2-64",
+    "windows-11-22h2-64",
+    "windows-11-23h2-64",
+    "windows-11-24h2-64",
+    "windows-11-25h2-64"
+   ],
+   "ExpandsTo": [
+    "windows-11-64"
+   ]
+  },
+  {
+   "Name": "Windows 11 Family",
+   "DsaId": "windows-11-family",
+   "IntelId": "etm-dcc7b14e26e141ec8c5769ddf56d54d5",
+   "EpmId": "218609",
+   "ExcludedBy": [
+    "windows-11",
+    "windows-11-21h2",
+    "windows-11-22h2",
+    "windows-11-23h2",
+    "windows-11-24h2",
+    "windows-11-25h2",
+    "windows-11-21h2-64",
+    "windows-11-22h2-64",
+    "windows-11-23h2-64",
+    "windows-11-24h2-64",
+    "windows-11-25h2-64",
+    "windows-11-64"
+   ],
+   "ExpandsTo": [
+    "windows-11"
+   ]
+  }
+ ]
+}

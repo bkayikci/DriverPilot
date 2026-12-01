@@ -1,0 +1,47 @@
+<UserControl x:Class="DriverPilot.App.Views.HistoryView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml">
+    <Grid Margin="28,20,28,16">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+        <DockPanel>
+            <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Top">
+                <ui:Button Content="Günlük klasörü" Icon="{ui:SymbolIcon Open24}" Command="{Binding OpenLogsCommand}" Margin="0,0,8,0" />
+                <ui:Button Content="Yenile" Icon="{ui:SymbolIcon ArrowClockwise24}" Command="{Binding RefreshCommand}" />
+            </StackPanel>
+            <StackPanel>
+                <TextBlock Style="{StaticResource PageTitle}" Text="Geçmiş" />
+                <TextBlock Style="{StaticResource PageSubtitle}" Text="DriverPilot'un yaptığı her değişiklik. Yedeği olan sürücü güncellemeleri tek tıkla geri alınabilir." />
+            </StackPanel>
+        </DockPanel>
+
+        <ListView Grid.Row="1" ItemsSource="{Binding Entries}">
+            <ListView.View>
+                <GridView>
+                    <GridViewColumn Header="Zaman" Width="130" DisplayMemberBinding="{Binding Time, StringFormat=dd.MM.yyyy HH:mm}" />
+                    <GridViewColumn Header="Tür" Width="130" DisplayMemberBinding="{Binding KindText}" />
+                    <GridViewColumn Header="Başlık" Width="360" DisplayMemberBinding="{Binding Title}" />
+                    
+                    <GridViewColumn Header="Sonuç" Width="170" DisplayMemberBinding="{Binding ResultText}" />
+                    <GridViewColumn Header="" Width="120">
+                        <GridViewColumn.CellTemplate>
+                            <DataTemplate>
+                                <ui:Button Content="Geri al" Icon="{ui:SymbolIcon ArrowUndo24}" Padding="8,3"
+                                           Visibility="{Binding CanRollback, Converter={StaticResource BoolToVis}}"
+                                           Command="{Binding DataContext.RollbackCommand, RelativeSource={RelativeSource AncestorType=ListView}}"
+                                           CommandParameter="{Binding}" />
+                            </DataTemplate>
+                        </GridViewColumn.CellTemplate>
+                    </GridViewColumn>
+                </GridView>
+            </ListView.View>
+        </ListView>
+
+        <TextBlock Grid.Row="2" Style="{StaticResource Body}" Text="{Binding StatusMessage}" Margin="0,10,0,0"
+                   Visibility="{Binding StatusMessage, Converter={StaticResource NullToVis}}" />
+    </Grid>
+</UserControl>
