@@ -6,6 +6,7 @@
     <Version>0.1.0</Version>
     <Company>DriverPilot</Company>
     <Product>DriverPilot</Product>
+    <Copyright>Copyright (c) 2026 bkayikci. MIT License.</Copyright>
     <TreatWarningsAsErrors>false</TreatWarningsAsErrors>
     <SatelliteResourceLanguages>tr;en</SatelliteResourceLanguages>
   </PropertyGroup>

@@ -8,6 +8,7 @@
 ![Platform](https://img.shields.io/badge/platform-Windows%2010%20%7C%2011%20x64-0078D6)
 ![.NET](https://img.shields.io/badge/.NET-10-512BD4)
 ![Tests](https://img.shields.io/badge/testler-240%20ba%C5%9Far%C4%B1l%C4%B1-2EA043)
+[![License: MIT](https://img.shields.io/badge/lisans-MIT-yellow)](LICENSE)
 
 [İndir](https://github.com/bkayikci/DriverPilot/releases/latest) · [IT dağıtım kılavuzu](docs/IT-DAGITIM.md) · [Yol haritası](docs/ROADMAP.md) · [Güvenlik](SECURITY.md) · [Değişiklikler](CHANGELOG.md)
 
@@ -139,6 +140,14 @@ Yeni bir sürücü kaynağı eklemek için `IDriverProvider` arayüzünü uygula
 ## Durum
 
 **0.1.0 — önizleme sürümü.** Tarama tüm kaynaklarda çalışır; sürücü kurulumu ve geri alma gerçek donanımda (NVIDIA ekran sürücüsü) doğrulanmıştır. Dell, HP ve Lenovo katalog okuma canlı olarak test edilmiştir; bu markalarda ve AMD / Intel bileşenlerinde gerçek cihaz kurulum testleri sürmektedir. Planlanan çalışmalar: [docs/ROADMAP.md](docs/ROADMAP.md).
+
+## Katkı
+
+Hata bildirimleri ve öneriler için [Issues](https://github.com/bkayikci/DriverPilot/issues) bölümünü kullanın; güvenlik açıkları için lütfen [SECURITY.md](SECURITY.md)'deki yolu izleyin. Kod katkılarında yeni davranışın birim testleriyle birlikte gelmesi beklenir (`dotnet test --filter "Category!=Live"`).
+
+## Lisans
+
+DriverPilot [MIT Lisansı](LICENSE) ile dağıtılır. Yazılım "olduğu gibi" sunulur; sürücü ve BIOS güncellemeleri her zaman bir risk taşır, önemli sistemlerde önce yedek alın.
 
 ---
 
