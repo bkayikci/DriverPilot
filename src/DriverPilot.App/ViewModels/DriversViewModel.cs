@@ -22,6 +22,10 @@ public sealed partial class UpdateItem : ObservableObject
     [ObservableProperty] private bool _isSelected;
     [ObservableProperty] private string? _result;
     [ObservableProperty] private bool? _succeeded;
+    /// <summary>Live status while an install batch runs ("Sırada", "İndiriliyor: %45 ...").</summary>
+    [ObservableProperty] private string? _progressText;
+    /// <summary>True while this update is the one being processed.</summary>
+    [ObservableProperty] private bool _isWorking;
 
     public bool CanInstall => Update.InstallKind != InstallKind.ManualLink;
     public bool IsManual => Update.InstallKind == InstallKind.ManualLink;
@@ -74,8 +78,12 @@ public sealed partial class DriversViewModel : PageViewModel
     [ObservableProperty] private bool _hasScanned;
     [ObservableProperty] private string _summary = "Tarama başlatmak için \"Sürücüleri tara\" düğmesine basın.";
     [ObservableProperty] private string? _errorsText;
-    [ObservableProperty] private int _progressValue;
-    [ObservableProperty] private int _progressMax = 1;
+    // Progress panel shown above the list during a scan or an install.
+    [ObservableProperty] private bool _showProgress;
+    [ObservableProperty] private string? _progressTitle;
+    [ObservableProperty] private string? _progressStep;
+    [ObservableProperty] private double _progressPercent;
+    [ObservableProperty] private bool _progressIndeterminate;
     [ObservableProperty] private bool _showDevices;
     [ObservableProperty] private string _deviceSummary = "";
 
@@ -111,16 +119,45 @@ public sealed partial class DriversViewModel : PageViewModel
         Log.Clear();
         StatusMessage = null;
         Summary = "Donanım algılanıyor...";
-        var ctx = await State.GetContextAsync(refresh: true);
-        LoadDevices(ctx.Devices);
-        Summary = "Güncel sürücüler aranıyor (Windows Update ve üretici katalogları)...";
-        var service = new ScanService(State.Providers, State.Policy);
-        var progress = new Progress<string>(m => Log.Add(m));
-        var result = await service.ScanAsync(ctx, progress);
-        State.LastScan = result;
-        ApplyResult(result);
-        State.RaiseScanCompleted();
+        BeginProgress("Sürücüler taranıyor", "Donanım algılanıyor...");
+        try
+        {
+            var ctx = await State.GetContextAsync(refresh: true);
+            LoadDevices(ctx.Devices);
+            Summary = "Güncel sürücüler aranıyor (Windows Update ve üretici katalogları)...";
+            ProgressStep = "Windows Update ve üretici katalogları kontrol ediliyor (genelde 20-40 saniye)...";
+            var service = new ScanService(State.Providers, State.Policy);
+            var progress = new Progress<string>(m =>
+            {
+                Log.Add(m);
+                ProgressStep = m;
+            });
+            var result = await service.ScanAsync(ctx, progress);
+            State.LastScan = result;
+            ApplyResult(result);
+            State.RaiseScanCompleted();
+        }
+        finally { ShowProgress = false; }
     }, "Tarama başarısız");
+
+    private void BeginProgress(string title, string step)
+    {
+        ProgressTitle = title;
+        ProgressStep = step;
+        ProgressPercent = 0;
+        ProgressIndeterminate = true;
+        ShowProgress = true;
+    }
+
+    private static readonly System.Text.RegularExpressions.Regex PercentInMessage = new(@"%(\d{1,3})\b");
+
+    /// <summary>Overall percent of a batch: finished items plus the current item's download share, if reported.</summary>
+    internal static (double Percent, bool HasStepPercent) BatchPercent(int index, int total, string message)
+    {
+        var m = PercentInMessage.Match(message);
+        var step = m.Success ? Math.Clamp(int.Parse(m.Groups[1].Value, System.Globalization.CultureInfo.InvariantCulture), 0, 100) / 100.0 : 0;
+        return (Math.Clamp((index - 1 + step) / Math.Max(1, total) * 100, 0, 100), m.Success);
+    }
 
     private void ApplyResult(ScanResult result)
     {
@@ -196,30 +233,62 @@ public sealed partial class DriversViewModel : PageViewModel
         }
         if (!DryRun && !ConfirmInstall(selected)) { StatusMessage = "Kurulum iptal edildi."; return; }
         Log.Clear();
-        ProgressMax = selected.Count;
-        ProgressValue = 0;
+        StatusMessage = null;
+        foreach (var s in selected)
+        {
+            s.Result = null;
+            s.Succeeded = null;
+            s.IsWorking = false;
+            s.ProgressText = "Sırada bekliyor";
+        }
+        BeginProgress($"{selected.Count} güncelleme {(DryRun ? "deneniyor" : "kuruluyor")}",
+            DryRun ? "Hazırlanıyor..." : "Hazırlanıyor: sistem geri yükleme noktası oluşturuluyor (bir dakika kadar sürebilir)...");
         var ctx = await State.GetContextAsync();
         var engine = new InstallEngine(State.Providers, State.History);
         var map = selected.ToDictionary(s => s.Update.Id);
         var progress = new Progress<InstallProgress>(p =>
         {
-            ProgressValue = p.Index - 1;
             Log.Add($"[{p.Index}/{p.Total}] {p.Update.Title}: {p.Message}");
+            if (!map.TryGetValue(p.Update.Id, out var current)) return;
+            foreach (var other in selected.Where(s => s != current && s.IsWorking))
+            {
+                other.IsWorking = false;
+                other.ProgressText = null; // its final result is shown once the batch ends
+            }
+            current.IsWorking = true;
+            current.ProgressText = p.Message;
+            var (percent, _) = BatchPercent(p.Index, p.Total, p.Message);
+            ProgressTitle = $"{p.Index}/{p.Total} · {p.Update.Title}";
+            ProgressStep = p.Message;
+            ProgressPercent = percent;
+            ProgressIndeterminate = false;
         });
-        var report = await engine.InstallAsync(selected.Select(s => s.Update).ToList(), ctx, new InstallOptions
+        InstallReport report;
+        try
         {
-            DryRun = DryRun,
-            CreateRestorePoint = State.Policy.CreateRestorePoint,
-            BackupDrivers = State.Policy.BackupDrivers,
-            AllowBios = State.Policy.AllowBios,
-        }, progress);
-        ProgressValue = ProgressMax;
+            report = await engine.InstallAsync(selected.Select(s => s.Update).ToList(), ctx, new InstallOptions
+            {
+                DryRun = DryRun,
+                CreateRestorePoint = State.Policy.CreateRestorePoint,
+                BackupDrivers = State.Policy.BackupDrivers,
+                AllowBios = State.Policy.AllowBios,
+            }, progress);
+        }
+        finally
+        {
+            ShowProgress = false;
+            foreach (var s in selected)
+            {
+                s.IsWorking = false;
+                s.ProgressText = null;
+            }
+        }
         foreach (var o in report.Outcomes)
         {
             if (map.TryGetValue(o.Update.Id, out var item))
             {
                 item.Succeeded = o.Success;
-                item.Result = o.Message;
+                item.Result = (o.Success ? "✓ " : "✗ ") + o.Message;
                 if (o.Success && !DryRun) item.IsSelected = false;
             }
         }
