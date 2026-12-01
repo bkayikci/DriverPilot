@@ -18,9 +18,9 @@ jobs:
     name: Test ve derleme (win-x64)
     runs-on: windows-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
-      - uses: actions/setup-dotnet@v4
+      - uses: actions/setup-dotnet@v6
         with:
           dotnet-version: '10.0.x'
 
@@ -30,7 +30,7 @@ jobs:
         run: ./build/publish.ps1
 
       - name: Derlenen dosyaları sakla
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: DriverPilot-win-x64-${{ github.sha }}
           path: artifacts/win-x64/

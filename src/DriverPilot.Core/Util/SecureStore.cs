@@ -90,7 +90,7 @@ public static class SecureStore
         if (owner.Equals(System) || owner.Equals(Admins) || owner.Equals(TrustedInstaller)) return true;
         if (!Elevation.IsAdministrator) return false;
         using var me = WindowsIdentity.GetCurrent();
-        return owner.Equals(me.User);
+        return me.User is { } user && owner.Equals(user);
     }
 
     private static SecurityIdentifier? OwnerOf(FileSystemInfo entry)

@@ -476,7 +476,10 @@ public class SecureStoreTests
         Assert.True(DriverPilot.Core.Util.SecureStore.IsTrustedOwner(new System.Security.Principal.SecurityIdentifier("S-1-5-18")));
         Assert.True(DriverPilot.Core.Util.SecureStore.IsTrustedOwner(new System.Security.Principal.SecurityIdentifier("S-1-5-32-544")));
         Assert.False(DriverPilot.Core.Util.SecureStore.IsTrustedOwner(new System.Security.Principal.SecurityIdentifier("S-1-5-32-545")));
-        Assert.False(DriverPilot.Core.Util.SecureStore.IsTrustedOwner(System.Security.Principal.WindowsIdentity.GetCurrent().User));
+        // The current user's own files are trusted only while elevated (an admin with UAC off owns what it creates);
+        // a standard user must never be a trusted owner. CI runners run tests elevated, desktops usually do not.
+        Assert.Equal(DriverPilot.Core.Util.Elevation.IsAdministrator,
+            DriverPilot.Core.Util.SecureStore.IsTrustedOwner(System.Security.Principal.WindowsIdentity.GetCurrent().User));
     }
 }
 
