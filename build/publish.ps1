@@ -13,7 +13,9 @@ param(
     [string]$Output = (Join-Path $PSScriptRoot '..\artifacts'),
     [switch]$Sign,
     [string]$CertThumbprint,
-    [string]$TimestampUrl = 'http://timestamp.digicert.com'
+    [string]$TimestampUrl = 'http://timestamp.digicert.com',
+    # Overrides <Version> from Directory.Build.props (CI passes the tag, e.g. 0.2.0).
+    [string]$Version
 )
 $ErrorActionPreference = 'Stop'
 $root = Resolve-Path (Join-Path $PSScriptRoot '..')
@@ -44,6 +46,10 @@ $common = @(
     '-p:PublishSingleFile=true', '-p:IncludeNativeLibrariesForSelfExtract=true',
     '-p:EnableCompressionInSingleFile=true', '-p:DebugType=none', '-nologo'
 )
+if ($Version) {
+    if ($Version -notmatch '^\d+\.\d+\.\d+(-[0-9A-Za-z.-]+)?$') { throw "Geçersiz sürüm: $Version (ör. 0.2.0)" }
+    $common += "-p:Version=$Version"
+}
 
 Write-Host "Testler çalıştırılıyor..." -ForegroundColor Cyan
 & $dotnet test (Join-Path $root 'tests\DriverPilot.Tests') --filter 'Category!=Live' -nologo

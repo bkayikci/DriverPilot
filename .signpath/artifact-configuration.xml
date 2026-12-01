@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  SignPath artifact configuration for the release workflow (.github/workflows/release.yml).
+  The GitHub artifact is a ZIP with DriverPilot.exe and dpcli.exe at its root.
+  Copy this into the SignPath project's artifact configuration; the "version" parameter is passed by the workflow
+  and must match the exe's ProductVersion (SignPath Foundation metadata restriction).
+-->
+<artifact-configuration xmlns="http://signpath.io/artifact-configuration/v1">
+  <parameters>
+    <parameter name="version" required="true" />
+  </parameters>
+  <zip-file>
+    <pe-file-set product-name="DriverPilot" product-version="${version}">
+      <include path="DriverPilot.exe" />
+      <include path="dpcli.exe" />
+      <for-each>
+        <authenticode-sign />
+      </for-each>
+    </pe-file-set>
+  </zip-file>
+</artifact-configuration>

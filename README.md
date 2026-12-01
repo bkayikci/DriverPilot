@@ -113,6 +113,19 @@ Politika dosyası, zamanlanmış görev ve Intune / SCCM / GPO ile dağıtım i�
 
 Geliştirme sürecinde iki ayrı kod güvenliği incelemesi yapılmış, tespit edilen 25 bulgunun tamamı giderilmiştir (dış denetim değildir). Güvenlik açığı bildirimi için: **[SECURITY.md](SECURITY.md)**.
 
+## Code signing policy (Kod imzalama politikası)
+
+Sürüm dosyaları GitHub Actions'da, GitHub'ın sunucularında doğrudan bu depodaki kaynak koddan derlenir ([release.yml](.github/workflows/release.yml)); imzalanan her dosya bu derlemenin çıktısıdır.
+
+Free code signing for releases is being requested from the SignPath Foundation program: *Free code signing provided by [SignPath.io](https://about.signpath.io), certificate by [SignPath Foundation](https://signpath.org).* **Başvuru onaylanana kadar sürümler imzasızdır**; imzalı ilk sürüm [CHANGELOG](CHANGELOG.md)'da belirtilecektir. Kurulum ayrıntıları: [docs/KOD-IMZALAMA.md](docs/KOD-IMZALAMA.md).
+
+| Rol | Üyeler |
+|---|---|
+| Committers and reviewers | [@bkayikci](https://github.com/bkayikci) |
+| Approvers | [@bkayikci](https://github.com/bkayikci) |
+
+**Privacy policy:** This program will not transfer any information to other networked systems unless specifically requested by the user or the person installing or operating it. DriverPilot yalnızca kullanıcı (veya BT yöneticisinin kurduğu zamanlanmış görev) bir tarama ya da kurulum başlattığında, sürücü kataloglarını ve paketlerini üreticilerin sunucularından indirmek için ağa bağlanır; telemetri göndermez.
+
 ## Geliştirme
 
 Gereksinim: Windows ve .NET 10 SDK.

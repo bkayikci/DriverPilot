@@ -1,0 +1,37 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Test ve derleme (win-x64)
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+
+      # Runs the unit tests (live vendor tests excluded) and publishes single-file exes to artifacts/win-x64.
+      - name: Test ve derleme
+        shell: pwsh
+        run: ./build/publish.ps1
+
+      - name: Derlenen dosyaları sakla
+        uses: actions/upload-artifact@v4
+        with:
+          name: DriverPilot-win-x64-${{ github.sha }}
+          path: artifacts/win-x64/
+          retention-days: 14

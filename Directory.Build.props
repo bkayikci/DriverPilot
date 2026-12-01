@@ -7,6 +7,8 @@
     <Company>DriverPilot</Company>
     <Product>DriverPilot</Product>
     <Copyright>Copyright (c) 2026 bkayikci. MIT License.</Copyright>
+    <!-- Keep ProductVersion exactly equal to Version (no "+commit" suffix): code signing checks it. -->
+    <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
     <TreatWarningsAsErrors>false</TreatWarningsAsErrors>
     <SatelliteResourceLanguages>tr;en</SatelliteResourceLanguages>
   </PropertyGroup>
