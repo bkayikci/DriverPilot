@@ -11,6 +11,8 @@ public static class RestorePoint
 {
     private const int DeviceDriverInstall = 10;
     private const int BeginSystemChange = 100;
+    private const string SystemRestoreKey = @"SOFTWARE\Microsoft\Windows NT\CurrentVersion\SystemRestore";
+    private const string SystemRestorePolicyKey = @"SOFTWARE\Policies\Microsoft\Windows NT\SystemRestore";
 
     public static RestorePointResult Create(string description)
     {
@@ -20,7 +22,7 @@ public static class RestorePoint
         {
             // Windows only allows one restore point per 24h by default; DriverPilot temporarily lifts that
             // limit for its own checkpoint and restores the previous value afterwards.
-            using var key = Registry.LocalMachine.CreateSubKey(@"SOFTWARE\Microsoft\Windows NT\CurrentVersion\SystemRestore", true);
+            using var key = Registry.LocalMachine.CreateSubKey(SystemRestoreKey, true);
             var previous = key.GetValue("SystemRestorePointCreationFrequency");
             key.SetValue("SystemRestorePointCreationFrequency", 0, RegistryValueKind.DWord);
             try
@@ -38,10 +40,10 @@ public static class RestorePoint
                     Log.Info($"Geri yükleme noktası oluşturuldu: {description}");
                     return new RestorePointResult(true, "Geri yükleme noktası oluşturuldu.");
                 }
-                var msg = rc == 1058
+                var msg = DisabledReason() ?? (rc == 1058
                     ? "Sistem Geri Yükleme bu diskte kapalı."
-                    : $"Geri yükleme noktası oluşturulamadı (kod {rc}).";
-                Log.Warn(msg);
+                    : $"Geri yükleme noktası oluşturulamadı (kod {rc}).");
+                Log.Warn($"{msg} (WMI kodu {rc})");
                 return new RestorePointResult(false, msg);
             }
             finally
@@ -52,8 +54,46 @@ public static class RestorePoint
         }
         catch (Exception ex)
         {
-            Log.Error("Geri yükleme noktası hatası", ex);
-            return new RestorePointResult(false, $"Geri yükleme noktası oluşturulamadı: {ex.Message}");
+            var detail = Describe(ex);
+            Log.Warn($"Geri yükleme noktası hatası: {ex.GetType().Name}: {detail}");
+            return new RestorePointResult(false, DisabledReason() ?? $"Geri yükleme noktası oluşturulamadı: {detail}");
         }
+    }
+
+    /// <summary>Why System Restore is off on this PC, or null when it looks enabled (or the state is unknown).</summary>
+    private static string? DisabledReason()
+    {
+        try
+        {
+            using var policy = Registry.LocalMachine.OpenSubKey(SystemRestorePolicyKey);
+            using var config = Registry.LocalMachine.OpenSubKey(SystemRestoreKey);
+            return DisabledReason(policy?.GetValue("DisableSR"), config?.GetValue("RPSessionInterval"));
+        }
+        catch
+        {
+            return null;
+        }
+    }
+
+    /// <summary>
+    /// Group Policy <c>DisableSR=1</c> turns System Restore off for the whole PC; <c>RPSessionInterval=0</c> is what
+    /// Windows writes when System Protection is off on every drive.
+    /// </summary>
+    internal static string? DisabledReason(object? policyDisableSr, object? rpSessionInterval)
+    {
+        if (policyDisableSr is int p && p == 1)
+            return "Sistem Geri Yükleme grup ilkesiyle kapatılmış; geri yükleme noktası oluşturulamaz.";
+        if (rpSessionInterval is int i && i == 0)
+            return "Sistem Koruması bu bilgisayarda kapalı; geri yükleme noktası oluşturulamaz. "
+                 + "Açmak için: Sistem Özellikleri › Sistem Koruması › C: › Yapılandır.";
+        return null;
+    }
+
+    /// <summary>COM/WMI errors often have an empty message; fall back to the HRESULT so the log is useful.</summary>
+    internal static string Describe(Exception ex)
+    {
+        var hr = $"0x{ex.HResult:X8}";
+        if (ex is ManagementException me) return $"{me.ErrorCode} ({hr})";
+        return string.IsNullOrWhiteSpace(ex.Message) ? hr : $"{ex.Message.Trim()} ({hr})";
     }
 }

@@ -213,8 +213,10 @@ public sealed partial class HpProvider : IDriverProvider
         Directory.CreateDirectory(extractDir);
         var extract = await ProcessRunner.RunAsync(file!, $"-e -f \"{extractDir}\" -s", OemInstall.ExtractTimeout, ct, context.WorkDirectory)
             .ConfigureAwait(false);
-        if (!extract.Success || !Directory.EnumerateFileSystemEntries(extractDir).Any())
+        if (!IsExtracted(extract, extractDir))
             return OemInstall.Fail($"SoftPaq açılamadı (çıkış kodu {extract.ExitCode}).", extract.ExitCode);
+        if (extract.ExitCode != 0)
+            Log.Debug($"{spId}: SoftPaq {extract.ExitCode} döndürdü ancak paket eksiksiz açıldı; kuruluma devam ediliyor.");
 
         context.Progress?.Report($"Kuruluyor: {update.Title}");
         var command = update.Category == UpdateCategory.Bios ? OemInstall.StripRebootSwitch(update.SilentArguments!) : update.SilentArguments!;
@@ -223,5 +225,23 @@ public sealed partial class HpProvider : IDriverProvider
         var result = await OemInstall.RunShellCommandAsync(command, extractDir, OemInstall.InstallerTimeout, ct)
             .ConfigureAwait(false);
         return OemInstall.MapExitCode(result, null, update.Category is UpdateCategory.Bios or UpdateCategory.Firmware);
+    }
+
+    /// <summary>
+    /// Newer SoftPaq wrappers extract the full payload with <c>-e -f &lt;dir&gt; -s</c> but still exit with
+    /// 1168 (ERROR_NOT_FOUND). That code is accepted when the payload's top-level files (install.cmd, HPUP.exe,
+    /// Package.cat, *.cva) are present; any other non-zero code, a timeout or an empty folder is a failure.
+    /// </summary>
+    internal const int ExtractCompletedWithNotFound = 1168;
+
+    internal static bool IsExtracted(ProcessResult extract, string extractDir)
+    {
+        if (extract.TimedOut || !Directory.Exists(extractDir)) return false;
+        return extract.ExitCode switch
+        {
+            0 => Directory.EnumerateFileSystemEntries(extractDir).Any(),
+            ExtractCompletedWithNotFound => Directory.EnumerateFiles(extractDir).Any(),
+            _ => false,
+        };
     }
 }

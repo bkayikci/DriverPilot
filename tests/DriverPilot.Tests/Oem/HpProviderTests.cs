@@ -1,5 +1,6 @@
 using DriverPilot.Core.Models;
 using DriverPilot.Core.Providers.Oem;
+using DriverPilot.Core.Util;
 using static DriverPilot.Tests.Oem.OemTestData;
 
 namespace DriverPilot.Tests.Oem;
@@ -149,5 +150,33 @@ public class HpProviderTests
         var manual = new DriverUpdate { Title = "SSD", InstallKind = InstallKind.ManualLink, SilentArguments = "Not support" };
         var result = await provider.InstallAsync(manual, DryRunContext(EliteBook()), CancellationToken.None);
         Assert.False(result.Success);
+    }
+
+    [Fact]
+    public void AcceptsExtractionExitCode1168OnlyWithPayload()
+    {
+        var dir = Directory.CreateTempSubdirectory("dp-hp-extract-").FullName;
+        try
+        {
+            static ProcessResult Exit(int code, bool timedOut = false) => new(code, "", "", timedOut);
+
+            Assert.False(HpProvider.IsExtracted(Exit(0), dir));
+            Assert.False(HpProvider.IsExtracted(Exit(1168), dir));
+
+            // Only empty sub folders: the wrapper stopped before writing the payload.
+            Directory.CreateDirectory(Path.Combine(dir, "src", "Drivers"));
+            Assert.False(HpProvider.IsExtracted(Exit(1168), dir));
+            Assert.True(HpProvider.IsExtracted(Exit(0), dir));
+
+            File.WriteAllText(Path.Combine(dir, "install.cmd"), "@echo off");
+            Assert.True(HpProvider.IsExtracted(Exit(1168), dir));
+            Assert.False(HpProvider.IsExtracted(Exit(1), dir));
+            Assert.False(HpProvider.IsExtracted(Exit(1168, timedOut: true), dir));
+            Assert.False(HpProvider.IsExtracted(Exit(0), Path.Combine(dir, "missing")));
+        }
+        finally
+        {
+            Directory.Delete(dir, true);
+        }
     }
 }
