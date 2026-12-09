@@ -2,6 +2,16 @@
 
 Bu projedeki önemli değişiklikler bu dosyada belgelenir. Biçim [Keep a Changelog](https://keepachangelog.com/tr-TR/1.1.0/) esas alınarak hazırlanmıştır; sürüm numaraları [Semantic Versioning](https://semver.org/lang/tr/) kurallarını izler.
 
+## [0.1.1] — 2026-12-09
+
+### Düzeltilenler
+- **HP SoftPaq kurulumu:** yeni SoftPaq paketleri dosyaları eksiksiz açtığı halde 1168 çıkış kodu döndürüyordu ve tüm HP güncellemeleri "SoftPaq açılamadı" hatasıyla başarısız oluyordu. Paket açıldıysa bu kod artık başarılı sayılıyor ve kuruluma devam ediliyor.
+- **Geri yükleme noktası:** Sistem Koruması kapalıysa ya da grup ilkesiyle kapatılmışsa bu, anlaşılır bir mesajla bildiriliyor; boş mesajlı COM/WMI hatalarında HRESULT loglanıyor.
+
+### Değişenler
+- Sürücü tarama ve kurulum sırasında ilerleme görünür hale getirildi.
+- Proje MIT lisansıyla yayınlandı.
+
 ## [0.1.0] — 2026-12-02
 
 İlk önizleme sürümü.
