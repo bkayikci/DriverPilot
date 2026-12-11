@@ -179,11 +179,7 @@ internal static class VendorInstaller
         Elevation.Require($"{update.Source} sürücü kurulumu");
 
         context.Progress?.Report($"İndiriliyor: {update.Title}");
-        var progress = context.Progress is null ? null : new Progress<DownloadProgress>(p =>
-            context.Progress.Report(p.Total is > 0
-                ? string.Format(CultureInfo.InvariantCulture, "İndiriliyor: %{0:0} ({1} / {2})",
-                    p.Received * 100.0 / p.Total.Value, Format.Bytes(p.Received), Format.Bytes(p.Total.Value))
-                : $"İndiriliyor: {Format.Bytes(p.Received)}"));
+        var progress = context.Progress is null ? null : new Progress<DownloadProgress>(p => context.Progress.Report(p.Describe()));
 
         string file;
         try
@@ -207,7 +203,7 @@ internal static class VendorInstaller
             }
         }
 
-        context.Progress?.Report("İmza doğrulanıyor...");
+        context.Progress?.Report("İndirildi, imza doğrulanıyor...");
         var sig = SignatureVerifier.Verify(file);
         if (!sig.IsValid || !SignatureVerifier.IsTrustedPublisher(sig.Signer))
             return new ProviderInstallResult(false, false,

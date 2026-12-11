@@ -26,6 +26,41 @@ public sealed partial class UpdateItem : ObservableObject
     [ObservableProperty] private string? _progressText;
     /// <summary>True while this update is the one being processed.</summary>
     [ObservableProperty] private bool _isWorking;
+    /// <summary>Download percent of this update, when the current step reports one.</summary>
+    [ObservableProperty] private double _stepPercent;
+    [ObservableProperty] private bool _hasStepPercent;
+
+    /// <summary>Shows a step of this update ("İndiriliyor: %45 ...", "SoftPaq açılıyor...", "Kuruluyor: ...").</summary>
+    internal void ShowStep(string message)
+    {
+        if (Result is not null) return; // already finished; a late step must not hide the result
+        IsWorking = true;
+        ProgressText = message;
+        var percent = DriversViewModel.StepPercent(message);
+        HasStepPercent = percent is not null;
+        StepPercent = percent ?? 0;
+    }
+
+    /// <summary>Shows the final result on the card the moment this update is done.</summary>
+    internal void ShowOutcome(InstallOutcome outcome, bool dryRun, bool skipped = false)
+    {
+        IsWorking = false;
+        ProgressText = null;
+        HasStepPercent = false;
+        Succeeded = outcome.Success;
+        var label = !outcome.Success ? (skipped ? "Atlandı" : "Başarısız") : dryRun ? "Deneme tamam" : outcome.RebootRequired ? "Kuruldu (yeniden başlatma gerekli)" : "Kuruldu";
+        Result = $"{(outcome.Success ? "✓" : "✗")} {label}: {outcome.Message}";
+        if (outcome.Success && !dryRun) IsSelected = false;
+    }
+
+    internal void ShowQueued()
+    {
+        Result = null;
+        Succeeded = null;
+        IsWorking = false;
+        HasStepPercent = false;
+        ProgressText = "Sırada bekliyor";
+    }
 
     public bool CanInstall => Update.InstallKind != InstallKind.ManualLink;
     public bool IsManual => Update.InstallKind == InstallKind.ManualLink;
@@ -151,12 +186,18 @@ public sealed partial class DriversViewModel : PageViewModel
 
     private static readonly System.Text.RegularExpressions.Regex PercentInMessage = new(@"%(\d{1,3})\b");
 
+    /// <summary>The "%45" of a step message, if it has one.</summary>
+    internal static int? StepPercent(string message)
+    {
+        var m = PercentInMessage.Match(message);
+        return m.Success ? Math.Clamp(int.Parse(m.Groups[1].Value, System.Globalization.CultureInfo.InvariantCulture), 0, 100) : null;
+    }
+
     /// <summary>Overall percent of a batch: finished items plus the current item's download share, if reported.</summary>
     internal static (double Percent, bool HasStepPercent) BatchPercent(int index, int total, string message)
     {
-        var m = PercentInMessage.Match(message);
-        var step = m.Success ? Math.Clamp(int.Parse(m.Groups[1].Value, System.Globalization.CultureInfo.InvariantCulture), 0, 100) / 100.0 : 0;
-        return (Math.Clamp((index - 1 + step) / Math.Max(1, total) * 100, 0, 100), m.Success);
+        var step = StepPercent(message);
+        return (Math.Clamp((index - 1 + (step ?? 0) / 100.0) / Math.Max(1, total) * 100, 0, 100), step is not null);
     }
 
     private void ApplyResult(ScanResult result)
@@ -234,29 +275,37 @@ public sealed partial class DriversViewModel : PageViewModel
         if (!DryRun && !ConfirmInstall(selected)) { StatusMessage = "Kurulum iptal edildi."; return; }
         Log.Clear();
         StatusMessage = null;
-        foreach (var s in selected)
-        {
-            s.Result = null;
-            s.Succeeded = null;
-            s.IsWorking = false;
-            s.ProgressText = "Sırada bekliyor";
-        }
+        foreach (var s in selected) s.ShowQueued();
         BeginProgress($"{selected.Count} güncelleme {(DryRun ? "deneniyor" : "kuruluyor")}",
             DryRun ? "Hazırlanıyor..." : "Hazırlanıyor: sistem geri yükleme noktası oluşturuluyor (bir dakika kadar sürebilir)...");
         var ctx = await State.GetContextAsync();
         var engine = new InstallEngine(State.Providers, State.History);
         var map = selected.ToDictionary(s => s.Update.Id);
+        var dryRun = DryRun;
+        var done = 0;
         var progress = new Progress<InstallProgress>(p =>
         {
-            Log.Add($"[{p.Index}/{p.Total}] {p.Update.Title}: {p.Message}");
+            var position = p.Index > 0 ? $"[{p.Index}/{p.Total}] " : "";
+            var mark = p.Outcome is { } o ? (o.Success ? "✓ " : "✗ ") : "";
+            // Download percent ticks would flood the log: keep only the first line of each download.
+            var isPercentTick = StepPercent(p.Message) is not null && Log.Count > 0 && Log[^1].StartsWith($"{position}{p.Update.Title}: İndiriliyor", StringComparison.Ordinal);
+            if (isPercentTick) Log[^1] = $"{position}{p.Update.Title}: {p.Message}";
+            else Log.Add($"{position}{p.Update.Title}: {mark}{p.Message}");
+
             if (!map.TryGetValue(p.Update.Id, out var current)) return;
-            foreach (var other in selected.Where(s => s != current && s.IsWorking))
+            if (p.Outcome is { } outcome)
             {
-                other.IsWorking = false;
-                other.ProgressText = null; // its final result is shown once the batch ends
+                current.ShowOutcome(outcome, dryRun, skipped: p.Index == 0);
+                done++;
+                if (p.Index > 0)
+                {
+                    ProgressPercent = Math.Clamp(p.Index * 100.0 / Math.Max(1, p.Total), 0, 100);
+                    ProgressIndeterminate = false;
+                }
+                ProgressStep = $"{done}/{selected.Count} tamamlandı · son: {p.Update.Title} — {(outcome.Success ? "kuruldu" : p.Index == 0 ? "atlandı" : "başarısız")}";
+                return;
             }
-            current.IsWorking = true;
-            current.ProgressText = p.Message;
+            current.ShowStep(p.Message);
             var (percent, _) = BatchPercent(p.Index, p.Total, p.Message);
             ProgressTitle = $"{p.Index}/{p.Total} · {p.Update.Title}";
             ProgressStep = p.Message;
@@ -280,17 +329,15 @@ public sealed partial class DriversViewModel : PageViewModel
             foreach (var s in selected)
             {
                 s.IsWorking = false;
+                s.HasStepPercent = false;
                 s.ProgressText = null;
             }
         }
+        // Normally every card already shows its result (reported live); this covers any outcome the UI missed.
         foreach (var o in report.Outcomes)
         {
-            if (map.TryGetValue(o.Update.Id, out var item))
-            {
-                item.Succeeded = o.Success;
-                item.Result = (o.Success ? "✓ " : "✗ ") + o.Message;
-                if (o.Success && !DryRun) item.IsSelected = false;
-            }
+            if (map.TryGetValue(o.Update.Id, out var item) && item.Result is null)
+                item.ShowOutcome(o, dryRun);
         }
         if (report.RestorePoint is { } rp) Log.Insert(0, rp.Message);
         StatusMessage = (DryRun ? "Deneme tamamlandı: " : "Kurulum tamamlandı: ") +

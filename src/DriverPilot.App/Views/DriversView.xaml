@@ -60,7 +60,7 @@
                              Value="{Binding ProgressPercent}" IsIndeterminate="{Binding ProgressIndeterminate}" />
                 <TextBlock Style="{StaticResource Muted}" Text="{Binding ProgressStep}" TextTrimming="CharacterEllipsis" />
                 <TextBlock Style="{StaticResource Muted}" Margin="0,4,0,0"
-                           Text="İşlem bitene kadar pencereyi kapatmayın. Ayrıntılar &quot;İşlem günlüğü&quot; sekmesinde." />
+                           Text="İşlem bitene kadar pencereyi kapatmayın. Her güncellemenin durumu kendi kartında görünür." />
             </StackPanel>
         </ui:Card>
 
@@ -94,12 +94,18 @@
                                                 <TextBlock Style="{StaticResource Muted}" Text="{Binding VersionText}" FontFamily="Consolas" />
                                                 <TextBlock Style="{StaticResource Muted}" Text="{Binding Note}" TextWrapping="Wrap" Margin="0,4,0,0"
                                                            Visibility="{Binding Note, Converter={StaticResource NullToVis}}" />
-                                                <StackPanel Orientation="Horizontal" Margin="0,6,0,0"
+                                                <StackPanel Margin="0,6,0,0"
                                                             Visibility="{Binding ProgressText, Converter={StaticResource NullToVis}}">
-                                                    <ui:ProgressRing IsIndeterminate="True" Width="14" Height="14" Margin="0,0,8,0"
-                                                                     Visibility="{Binding IsWorking, Converter={StaticResource BoolToVis}}" />
-                                                    <TextBlock Text="{Binding ProgressText}" FontSize="12" TextTrimming="CharacterEllipsis"
-                                                               Foreground="{DynamicResource AccentTextFillColorPrimaryBrush}" VerticalAlignment="Center" />
+                                                    <StackPanel Orientation="Horizontal">
+                                                        <ui:ProgressRing IsIndeterminate="True" Width="14" Height="14" Margin="0,0,8,0"
+                                                                         Visibility="{Binding IsWorking, Converter={StaticResource BoolToVis}}" />
+                                                        <TextBlock Text="{Binding ProgressText}" FontSize="12" TextTrimming="CharacterEllipsis"
+                                                                   Foreground="{DynamicResource AccentTextFillColorPrimaryBrush}" VerticalAlignment="Center" />
+                                                    </StackPanel>
+                                                    <!-- Download percent of this update. -->
+                                                    <ProgressBar Height="4" Margin="0,6,0,0" MaxWidth="420" HorizontalAlignment="Stretch"
+                                                                 Minimum="0" Maximum="100" Value="{Binding StepPercent}"
+                                                                 Visibility="{Binding HasStepPercent, Converter={StaticResource BoolToVis}}" />
                                                 </StackPanel>
                                                 <TextBlock Text="{Binding Result}" FontSize="12" Margin="0,4,0,0" TextWrapping="Wrap"
                                                            Foreground="{Binding Succeeded, Converter={StaticResource StatusBrush}}"

@@ -279,7 +279,12 @@ public static class Commands
 
         Out.Title($"{selected.Count} güncelleme {(dryRun ? "(DENEME MODU) " : "")}kuruluyor...");
         var engine = new InstallEngine(service.Providers);
-        var progress = new SyncProgress<InstallProgress>(p => { if (!Out.Json) Console.WriteLine($"  [{p.Index}/{p.Total}] {p.Update.Title}: {p.Message}"); });
+        var progress = new SyncProgress<InstallProgress>(p =>
+        {
+            if (Out.Json) return;
+            var mark = p.Outcome is { } o ? (o.Success ? "✓ " : "✗ ") : "";
+            Console.WriteLine($"  [{(p.Index > 0 ? $"{p.Index}/{p.Total}" : "-")}] {p.Update.Title}: {mark}{p.Message}");
+        });
         var report = await engine.InstallAsync(selected, context, new InstallOptions
         {
             DryRun = dryRun,

@@ -17,7 +17,21 @@ public sealed class InstallOptions
     public bool StopOnError { get; init; }
 }
 
-public sealed record InstallProgress(int Index, int Total, DriverUpdate Update, string Message);
+/// <summary>
+/// One status line of a batch. <see cref="Index"/> is 1-based within the batch; 0 for an update that was dropped
+/// before the batch ran (BIOS without opt-in, no mains power, no restore point).
+/// </summary>
+public sealed record InstallProgress(int Index, int Total, DriverUpdate Update, string Message)
+{
+    /// <summary>Set on the last report of an update, as soon as it is finished: its final result.</summary>
+    public InstallOutcome? Outcome { get; init; }
+}
+
+/// <summary>Calls the handler synchronously on the reporting thread.</summary>
+internal sealed class RelayProgress<T>(Action<T> handler) : IProgress<T>
+{
+    public void Report(T value) => handler(value);
+}
 
 public sealed record InstallOutcome(DriverUpdate Update, bool Success, bool RebootRequired, string Message, string? BackupPath);
 
@@ -61,14 +75,21 @@ public sealed class InstallEngine
         var batch = updates.Where(u => u.Category != UpdateCategory.Bios || options.AllowBios)
             .OrderBy(u => u.IsBiosOrFirmware ? 1 : 0).ThenBy(u => u.Category == UpdateCategory.Bios ? 1 : 0)
             .ToList();
+        // Every outcome is reported the moment it is known, so the UI can mark that update done while the rest still run.
+        void Finish(InstallOutcome outcome, int index, int total)
+        {
+            report.Outcomes.Add(outcome);
+            progress?.Report(new InstallProgress(index, total, outcome.Update, outcome.Message) { Outcome = outcome });
+        }
+
         foreach (var skipped in updates.Where(u => !batch.Contains(u)))
-            report.Outcomes.Add(new InstallOutcome(skipped, false, false, "BIOS güncellemesi için ayrıca onay gerekiyor (--allow-bios).", null));
+            Finish(new InstallOutcome(skipped, false, false, "BIOS güncellemesi için ayrıca onay gerekiyor (--allow-bios).", null), 0, updates.Count);
 
         void Drop(IEnumerable<DriverUpdate> items, string why)
         {
             foreach (var u in items.ToList())
             {
-                report.Outcomes.Add(new InstallOutcome(u, false, false, why, null));
+                Finish(new InstallOutcome(u, false, false, why, null), 0, updates.Count);
                 batch.Remove(u);
             }
         }
@@ -98,15 +119,17 @@ public sealed class InstallEngine
             // starting another one — let alone a BIOS flasher — on top of it is unsafe. Stop the batch.
             if (!options.DryRun && ProcessRunner.IsOrphanedInstallerRunning())
             {
+                var restIndex = index;
                 foreach (var rest in batch.Skip(i))
-                    report.Outcomes.Add(new InstallOutcome(rest, false, false, "Önceki bir yükleyici hâlâ çalışıyor; kalan güncellemeler ertelendi. O bitince yeniden deneyin.", null));
+                    Finish(new InstallOutcome(rest, false, false, "Önceki bir yükleyici hâlâ çalışıyor; kalan güncellemeler ertelendi. O bitince yeniden deneyin.", null),
+                        restIndex++, batch.Count);
                 break;
             }
             void Report(string m) => progress?.Report(new InstallProgress(index, batch.Count, u, m));
 
             if (!_providers.TryGetValue(u.Source, out var provider))
             {
-                report.Outcomes.Add(new InstallOutcome(u, false, false, $"Sağlayıcı bulunamadı: {u.Source}", null));
+                Finish(new InstallOutcome(u, false, false, $"Sağlayıcı bulunamadı: {u.Source}", null), index, batch.Count);
                 continue;
             }
 
@@ -133,7 +156,9 @@ public sealed class InstallEngine
                     Scan = scan,
                     DryRun = options.DryRun,
                     WorkDirectory = work,
-                    Progress = new Progress<string>(Report),
+                    // Forward straight to the caller's progress (which marshals to its own thread): a Progress<T> here
+                    // would add a second asynchronous hop, so a late step could arrive after the update's outcome.
+                    Progress = new RelayProgress<string>(Report),
                 }, CancellationToken.None);
             }
             catch (Exception ex)
@@ -147,7 +172,7 @@ public sealed class InstallEngine
             var driverAfter = !options.DryRun && device is not null ? CurrentDriver(device.InstanceId) : null;
             result = ReconcileWithDevice(result, driverBefore, driverAfter);
 
-            report.Outcomes.Add(new InstallOutcome(u, result.Success, result.RebootRequired, result.Message, backup));
+            var outcome = new InstallOutcome(u, result.Success, result.RebootRequired, result.Message, backup);
             // Remember exactly what ended up on the device, so a later rollback can tell whether it is still ours.
             var installed = result.Success ? driverAfter : null;
             _history.Add(new HistoryEntry
@@ -166,7 +191,7 @@ public sealed class InstallEngine
                 RebootRequired = result.RebootRequired,
             });
             Log.Info($"{(result.Success ? "OK" : "HATA")}: {u.Title} — {result.Message}");
-            Report(result.Message);
+            Finish(outcome, index, batch.Count);
 
             if (!result.Success && options.StopOnError) break;
         }

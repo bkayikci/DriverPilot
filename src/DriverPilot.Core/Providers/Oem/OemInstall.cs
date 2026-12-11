@@ -30,9 +30,7 @@ public static class OemInstall
         context.Progress?.Report($"İndiriliyor: {update.Title}");
         IProgress<DownloadProgress>? progress = context.Progress is null
             ? null
-            : new Progress<DownloadProgress>(p => context.Progress.Report(p.Total is > 0
-                ? $"İndiriliyor: {Format.Bytes(p.Received)} / {Format.Bytes(p.Total.Value)}"
-                : $"İndiriliyor: {Format.Bytes(p.Received)}"));
+            : new Progress<DownloadProgress>(p => context.Progress.Report(p.Describe()));
         string file;
         try
         {
@@ -44,7 +42,7 @@ public static class OemInstall
             return (null, Fail($"İndirme başarısız: {ex.Message}"));
         }
 
-        context.Progress?.Report("İmza doğrulanıyor...");
+        context.Progress?.Report("İndirildi, imza doğrulanıyor...");
         var sig = SignatureVerifier.Verify(file);
         if (!sig.IsValid)
             return (null, Fail($"Dijital imza geçersiz ({sig.Status}): {Path.GetFileName(file)}"));

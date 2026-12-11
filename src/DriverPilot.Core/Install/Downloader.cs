@@ -4,7 +4,14 @@ using DriverPilot.Core.Util;
 
 namespace DriverPilot.Core.Install;
 
-public sealed record DownloadProgress(long Received, long? Total);
+public sealed record DownloadProgress(long Received, long? Total)
+{
+    /// <summary>Status line shown while downloading: "İndiriliyor: %45 (12 MB / 84 MB)". The UI reads the "%45" part.</summary>
+    public string Describe() => Total is > 0
+        ? string.Format(System.Globalization.CultureInfo.InvariantCulture, "İndiriliyor: %{0:0} ({1} / {2})",
+            Math.Min(100, Received * 100.0 / Total.Value), Format.Bytes(Received), Format.Bytes(Total.Value))
+        : $"İndiriliyor: {Format.Bytes(Received)}";
+}
 
 public static class Downloader
 {
