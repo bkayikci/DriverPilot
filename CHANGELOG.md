@@ -2,6 +2,13 @@
 
 Bu projedeki önemli değişiklikler bu dosyada belgelenir. Biçim [Keep a Changelog](https://keepachangelog.com/tr-TR/1.1.0/) esas alınarak hazırlanmıştır; sürüm numaraları [Semantic Versioning](https://semver.org/lang/tr/) kurallarını izler.
 
+## [0.1.2] — 2026-12-11
+
+### Değişenler
+- **Kurulum ilerlemesi her kartta:** her güncellemenin kartında o anki adım (Sırada / İndiriliyor %45 / İmza doğrulanıyor / Açılıyor / Kuruluyor) ve indirme çubuğu görünür; bir güncelleme biter bitmez kartında ✓ Kuruldu, ✗ Başarısız ya da Atlandı yazar. Artık İşlem günlüğüne bakmak gerekmez.
+- HP, Dell ve Lenovo indirmelerinde de yüzde gösteriliyor.
+- İşlem günlüğünde indirme yüzdesi tek satırda güncelleniyor; `dpcli install` her sonucu ✓/✗ ile anında yazıyor.
+
 ## [0.1.1] — 2026-12-09
 
 ### Düzeltilenler

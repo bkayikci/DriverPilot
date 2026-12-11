@@ -152,7 +152,7 @@ Yeni bir sürücü kaynağı eklemek için `IDriverProvider` arayüzünü uygula
 
 ## Durum
 
-**0.1.1 — önizleme sürümü.** Tarama tüm kaynaklarda çalışır; sürücü kurulumu ve geri alma gerçek donanımda (NVIDIA ekran sürücüsü) doğrulanmıştır. Dell, HP ve Lenovo katalog okuma canlı olarak test edilmiştir; bu markalarda ve AMD / Intel bileşenlerinde gerçek cihaz kurulum testleri sürmektedir. Planlanan çalışmalar: [docs/ROADMAP.md](docs/ROADMAP.md).
+**0.1.2 — önizleme sürümü.** Tarama tüm kaynaklarda çalışır; sürücü kurulumu ve geri alma gerçek donanımda (NVIDIA ekran sürücüsü) doğrulanmıştır. Dell, HP ve Lenovo katalog okuma canlı olarak test edilmiştir; bu markalarda ve AMD / Intel bileşenlerinde gerçek cihaz kurulum testleri sürmektedir. Planlanan çalışmalar: [docs/ROADMAP.md](docs/ROADMAP.md).
 
 ## Katkı
 
