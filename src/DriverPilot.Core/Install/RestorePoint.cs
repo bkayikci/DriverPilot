@@ -56,7 +56,7 @@ public static class RestorePoint
         {
             var detail = Describe(ex);
             Log.Warn($"Geri yükleme noktası hatası: {ex.GetType().Name}: {detail}");
-            return new RestorePointResult(false, DisabledReason() ?? $"Geri yükleme noktası oluşturulamadı: {detail}");
+            return new RestorePointResult(false, DisabledReason() ?? ExplainHResult(ex.HResult) ?? $"Geri yükleme noktası oluşturulamadı: {detail}");
         }
     }
 
@@ -88,6 +88,15 @@ public static class RestorePoint
                  + "Açmak için: Sistem Özellikleri › Sistem Koruması › C: › Yapılandır.";
         return null;
     }
+
+    /// <summary>Plain-language reason for the HRESULTs System Restore commonly fails with.</summary>
+    internal static string? ExplainHResult(int hresult) => unchecked((uint)hresult) switch
+    {
+        0x80070422 => "Geri yükleme noktası için gereken Windows hizmeti (Birim Gölge Kopyası / Sistem Geri Yükleme) devre dışı; " +
+                      "geri yükleme noktası oluşturulamaz.",
+        0x80070005 => "Geri yükleme noktası oluşturma izni reddedildi (yönetici yetkisi ya da şirket ilkesi).",
+        _ => null,
+    };
 
     /// <summary>COM/WMI errors often have an empty message; fall back to the HRESULT so the log is useful.</summary>
     internal static string Describe(Exception ex)

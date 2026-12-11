@@ -16,6 +16,14 @@ public sealed class RestorePointTests
     }
 
     [Fact]
+    public void ExplainsCommonHResults()
+    {
+        Assert.Contains("hizmeti", RestorePoint.ExplainHResult(unchecked((int)0x80070422)));
+        Assert.Contains("izni reddedildi", RestorePoint.ExplainHResult(unchecked((int)0x80070005)));
+        Assert.Null(RestorePoint.ExplainHResult(unchecked((int)0x80004005)));
+    }
+
+    [Fact]
     public void DescribesComErrorsWithoutMessage()
     {
         var ex = new COMException(" ", unchecked((int)0x80070422));
