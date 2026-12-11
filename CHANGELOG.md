@@ -2,6 +2,13 @@
 
 Bu projedeki önemli değişiklikler bu dosyada belgelenir. Biçim [Keep a Changelog](https://keepachangelog.com/tr-TR/1.1.0/) esas alınarak hazırlanmıştır; sürüm numaraları [Semantic Versioning](https://semver.org/lang/tr/) kurallarını izler.
 
+## [0.1.3] — 2026-12-11
+
+### Düzeltilenler
+- **İndirme bütünlüğü:** sunucunun bildirdiği boyut tutmazsa "indirme yarım kaldı" olarak bildiriliyor. Boyut ya da hash tutmazsa dosya bir kez daha, proxy/CDN önbelleği atlanarak (`Cache-Control: no-cache`) indiriliyor. Bu, bozuk kopya tutan şirket proxy'lerinde görülen "hash uyuşmuyor" hatalarını gideriyor.
+- Hash hatası mesajı hangi hash'in (SHA-256 / MD5) tutmadığını, beklenen ve indirilen değeri gösteriyor; log ayrıca adres, bayt sayıları ve proxy önbellek başlıklarını içeriyor.
+- **Geri yükleme noktası:** `0x80070422` (gerekli hizmet devre dışı) ve `0x80070005` (izin reddedildi) hataları anlaşılır mesajla bildiriliyor.
+
 ## [0.1.2] — 2026-12-11
 
 ### Değişenler
